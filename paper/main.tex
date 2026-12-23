@@ -43,9 +43,14 @@ if it vanishes in $\Q$ upon setting $P=0$ while keeping the rounding
 errors fixed. In particular, every integer congruence
 $\floor{X^9}\equiv d\floor{X^3}+c\bmod P$ then satisfies
 $\max(1,|c|)\max(1,|d|)>P^{1-\epsilon}$.
-We use the Subspace Theorem to separate exponential scales and to
-control the multipliers. We also prove nonvanishing and gcd estimates
-for polynomials with coefficients of sublinear logarithmic height.
+The underlying separation theorem allows arbitrary rationally
+independent positive growth rates for inverse powers of $A$ and unrelated
+distinct positive rates for floors. The inverse powers together with
+the floors are algebraically independent over the field of rational
+germs of sublinear logarithmic height along any nonprincipal
+ultrafilter. The same holds when each floor is divided by its
+underlying power. We also obtain nonvanishing and gcd estimates
+for polynomials with such coefficients.
 \end{abstract}
 
 \section{The congruence and the exact identity}
@@ -121,7 +126,13 @@ the constant form $1$ with multiplier $P$ already violates the forward
 implication.
 
 \paragraph{Proof outline.}
-Corollary~\ref{cor:fixed} rules out persistent polynomial relations
+Theorem~\ref{th:scales} separates two families of sequences.
+The inverse powers $A^{-m_j}$ are distinguished by their exponential
+rates. The normalized floors $\floor{A^{n_i}}/A^{n_i}$ all tend to
+one, but subtracting one reveals a second set of rates. The Subspace
+Theorem lets us use both sets simultaneously. Passing back to the
+floors does not require a relation between the rates.
+Corollary~\ref{cor:fixed} then rules out persistent polynomial relations
 among $X$ and the floors and bounds the valuation of $P$ at each fixed
 prime. Section~\ref{sec:reduction} reduces the multipliers to an
 independent subtuple using rational functions of the errors alone.
@@ -161,8 +172,8 @@ after discarding finitely many indices for any fixed finite list of
 functions. Every nonzero function stays nonzero on every further
 subsequence, up to finitely many exceptions. We call such a choice
 \emph{generic}. This is the function field of the corresponding
-irreducible tail closure. We use algebraic independence only in this
-field of sequences.
+irreducible tail closure. In the subsequence formulation, algebraic
+independence is taken in this field.
 
 \begin{lemma}[Change of basis]\label{lem:st}
 Let $n\ge1$. Suppose that each nonzero rational linear combination of
@@ -193,27 +204,35 @@ formula to the nonzero $S$-integer, allowing a constant factor for the
 chosen forms. A finite choice of lists can be frozen on a subsequence.
 \end{proof}
 
-Fix $s\ge1$. Let $n_i=n_i(N)$ be positive integers with
-$n_i/N\to\lambda_i$ and $0<\lambda_1<\cdots<\lambda_s$. Choose a basis of the rational span of the limits
-and rescale it to positive numbers $\rho_1,\ldots,\rho_r$ such that
-$\lambda_i=\sum_j w_{ij}\rho_j$ with $w_{ij}\in\Z$.
-One can take a basis from the limits and divide by a common denominator.
-Set
-\begin{align*}
- m_j&=\floor{N\rho_j}, & U_j&=A^{-m_j},&
- C_i&=A^{n_i-\sum_jw_{ij}m_j},\\
- B_i&=A^{n_i}=C_i U^{-w_i},&
- T_i&=\floor{B_i},& V_i&=T_i/B_i .
-\end{align*}
-The exponent in $C_i$ is $o(N)$, hence $h(C_i)=o(N)$. Let $c$ be
-any fixed finite tuple of rational sequences of height $o(N)$, enlarged
-to include the $C_i$. On a generic subsequence for $(c,U,T)$ put
-$K=\Q(c)$.
+For $s\ge1$, let $n_i=n_i(N)$ and $m_j=m_j(N)$ be positive integers with
+\[
+ n_i/N\to\lambda_i\quad(1\le i\le s),\qquad
+ m_j/N\to\rho_j\quad(1\le j\le r).
+\]
+Suppose $0<\lambda_1<\cdots<\lambda_s$ and the positive $\rho_j$ are
+linearly independent over $\Q$. Write
+\[
+ U_j=A^{-m_j},\qquad B_i=A^{n_i},\qquad
+ T_i=\floor{B_i},\qquad V_i=T_i/B_i.
+\]
+For any finite tuple $c$ of rational sequences of height $o(N)$ take a
+generic subsequence for $(c,U,V,T)$ and put $K=\Q(c)$.
 
 \begin{theorem}[Separation of scales]\label{th:scales}
-The elements $U_1,\ldots,U_r,T_1,\ldots,T_s$ are algebraically independent
-over $K$. The conclusion holds also with $V$ in place of $T$.
+Each of the two tuples
+\[
+ (U_1,\ldots,U_r,V_1,\ldots,V_s),\qquad
+ (U_1,\ldots,U_r,T_1,\ldots,T_s)
+\]
+is algebraically independent over $K$. There is no condition relating
+the two lists of rates.
+Both statements hold for germs along any nonprincipal ultrafilter on
+the positive integers, with all limits taken along that ultrafilter and
+$K$ replaced by the field of all rational germs of height $o(N)$.
 \end{theorem}
+
+These are two separate independence assertions. For $m_1=n_1=N$,
+we have $V_1=U_1T_1$.
 
 \begin{proof}
 Assume a nonzero polynomial relation in $U,V$. Take a rational basis
@@ -273,11 +292,50 @@ a monomial of maximal total $V$-degree leaves a nonzero polynomial in
 $U$ over $K$ as a relation. For distinct $\nu$, the slopes
 $-(\nu\cdot\rho)\log A$ are distinct, while each nonzero coefficient
 has logarithmic absolute value $o(N)$. The term of greatest slope cannot
-cancel. This proves the claim for $V$, and the invertible Laurent
-substitution $T_i=C_i U^{-w_i}V_i$ proves it for $T$.
+cancel. This proves the first assertion.
+
+First suppose $\lambda_i=\sum_jw_{ij}\rho_j$ with $w_{ij}\in\Z$.
+Then
+\[
+ C_i=A^{n_i-\sum_j w_{ij}m_j},\qquad
+ T_i=C_iU^{-w_i}V_i .
+\]
+The exponent in $C_i$ is $o(N)$, so $h(C_i)=o(N)$. Adjoin the $C_i$
+to $c$ and apply the first assertion. This is still a generic sequence,
+since $C_i=T_iU^{w_i}/V_i$. The displayed Laurent substitution is
+invertible over the enlarged coefficient field with the $U_j$ adjoined.
+
+For general rates, take a basis from the union of the two lists for
+their rational span. Divide its elements by a common denominator of
+the coordinates to obtain positive numbers $\beta_l$ such that all
+$\lambda_i$ and $\rho_j$ are integer combinations of the $\beta_l$.
+Set $W_l=A^{-\floor{N\beta_l}}$. As above, each $U_j$ is a Laurent
+monomial in $W$ times a coefficient of height $o(N)$. Pass to a further
+generic subsequence including $W$ and these coefficients and call the
+enlarged coefficient field $K'$. The preceding case makes $T$
+algebraically independent over $K'(W)$, hence over its subfield
+$K(U)$. Since $U$ is already independent over $K$, the result follows.
+The passage to a further subsequence is harmless because each nonzero
+element of the original sequence field remains nonzero.
+
+For the last assertion, identify two rational sequences if they agree
+on a set in the ultrafilter. The usual height inequalities make the
+classes of height $o(N)$ a field. A putative nonzero relation uses only
+finitely many coefficients. Choose a subsequence on which it holds,
+one selected coefficient stays nonzero, and the required limits hold
+in the ordinary sense. At stage $k$, intersect the sets for these two
+tests with the sets where all ratios defining the limits are within
+$1/k$ of their limits. This finite intersection belongs to the
+ultrafilter and is infinite. A further generic subsequence contradicts
+the corresponding assertion just proved.
 \end{proof}
 
-The choice of scales matters. For $n_1=N,n_2=2N$ the powers themselves
+For the local size and gcd estimates below we choose the $\rho_j$
+by applying the same basis construction to the $\lambda_i$ alone.
+Put $m_j=\floor{N\rho_j}$ for large $N$ and include the $C_i$ among
+the coefficients in $c$.
+
+For $n_1=N,n_2=2N$ the powers themselves
 satisfy $B_2=B_1^2$. For adjacent exponents $N,N+1$, the integer
 $bT_2-aT_1$ is bounded, giving a relation with bounded moving constant
 term. The distinct-limit hypothesis excludes this second example.
@@ -651,36 +709,28 @@ coprimality.
 \end{proof}
 
 \begin{corollary}\label{cor:error}
-For $w_1=3,w_2=9$ and $A<b^8$, all sufficiently large $m$ satisfy
+For $w_1=3,w_2=9$ and every base $A$ as above, all sufficiently large $m$ satisfy
 $\Delta_2\ne d\Delta_1+c$ for every pair $c,d\in\Z$.
 \end{corollary}
 
 \begin{proof}
-We have $0<9^8P\le 9^8 A^m<b^{8m}$ eventually. Apply
-Proposition~\ref{prop:den} with $a'=a^m$ and $b'=b^m$.
+Proposition~\ref{prop:den} with $a'=a^m$, $b'=b^m$ would give
+$b^{8m}\mid 9^8P$. Fix any prime $p\mid b$. By
+Corollary~\ref{cor:fixed}, $v_p(9^8P)=o(m)$, which contradicts the
+required lower bound $8m v_p(b)$ for large $m$. For $A<b^8$ one has
+the elementary contradiction $0<9^8P\le 9^8 A^m<b^{8m}$ eventually.
 \end{proof}
 
-Corollary~\ref{cor:fixed} removes the restriction $A<b^8$, since
-$v_p(9^8P)=o(m)$ for any prime $p\mid b$. This observation and a single
-application of transfer suffice for Corollary~\ref{cor:three}.
-We give a proof using only Proposition~\ref{prop:den} and transfer
-for the three forms $Y_2,Y_1,1$.
-
 \begin{proof}[Proof of Corollary~\ref{cor:three}]
-Take $w_1=3,w_2=9$. A congruence with cost at most $P^{1-\epsilon}$
-would give $\Delta_2=d\Delta_1+c$ by Theorem~\ref{th:transfer} with
-multipliers $(1,-d,-c)$. By Proposition~\ref{prop:den} this implies
-$b^{8m}\mid 9^8P$. In particular $N=9^8P/b^m$ is a positive integer in
-$PR$. Choose $\delta>0$ with $A^\delta<b$. Since $P\le A^m$, eventually
-$9^8 P^\delta\le b^m$, so $N\le P^{1-\delta}$. Apply the same theorem
-to the same forms with multipliers $(0,0,N)$ and saving $\delta$.
-It gives $N=0$, a contradiction. Both thresholds are independent of
-$c,d$.
+Apply Theorem~\ref{th:transfer} to $Y_2,Y_1,1$ with multipliers
+$(1,-d,-c)$. A congruence of cost at most $P^{1-\epsilon}$ would
+give $\Delta_2=d\Delta_1+c$, excluded by Corollary~\ref{cor:error}
+uniformly in $c,d$.
 \end{proof}
 
 \section{Formal verification}\label{sec:lean}
 
-The \href{https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a}{Lean 4 library}
+The \href{https://github.com/ixixi/rational-power-floor-rigidity/tree/b1e6d64f21e913460f4e5dc4981d34257226e968}{Lean 4 library}
 proves the results below for the stated range of bases and weights.
 The proof uses the formalized Subspace Theorem
 of \href{https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc}{Ralf Stephan}.
@@ -697,7 +747,10 @@ Theorem~\ref{th:transfer} & \code{transfer}\\
 Converse, all $m,u$ & \code{power_equality_to_congruence}\\
 Corollary~\ref{cor:three} & \code{Base.three_stage}\\
 Lemma~\ref{lem:st} & \code{Adelic.changeOfBasis_finite}\\
-Theorem~\ref{th:scales} & \code{AlgebraicSeparation.chosen_scales}\\
+Theorem~\ref{th:scales}, normalized floors & \code{AlgebraicSeparation.ratios}\\
+\quad Unnormalized floors & \code{AlgebraicSeparation.arbitrary_scales}\\
+\quad Integral span & \code{AlgebraicSeparation.floors}\\
+\quad Chosen basis & \code{AlgebraicSeparation.chosen_scales}\\
 Corollary~\ref{cor:fixed}, general scales & \code{General.eventual_nonvanishing}\\
  & \code{General.valuation_tendsto}\\
 Corollary~\ref{cor:fixed}, fixed powers & \code{Base.fixedNonvanishing}, \code{Mixed.log_growth}\\
@@ -710,12 +763,10 @@ Corollary~\ref{cor:error} & \code{eventual_error_gap}, \code{eventual_error_gap_
 \end{tabular}
 \end{center}
 
-The formal proof works with germs along an arbitrary ultrafilter tending
-to infinity. Choose one containing the indices of a generic subsequence.
-Every nonzero element of the sequence field is eventually nonzero there,
-so the sequence field embeds in the field of germs.
-The coefficient field in Theorem~\ref{th:scales} can be
-the full field of germs of sublinear logarithmic height.
+Lean proves the ultrafilter form of Theorem~\ref{th:scales}.
+A generic subsequence gives the first form by taking a nonprincipal
+ultrafilter containing its indices. The sequence field embeds in the
+field of germs, since each nonzero element is eventually nonzero there.
 After splitting by weight, the formal proof uses binomial translation
 between the two lists and induction on the total floor degree. This
 keeps the linear algebra over $\Q$.
