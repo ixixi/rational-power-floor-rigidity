@@ -18,11 +18,11 @@ namespace FloorRigidity
 
 open MvPolynomial Finset Real
 
-variable {A : Base} {J s t : ℕ} {m : ℕ}
+variable {A : Base} {J s t : ℕ} [Weights J] {m : ℕ}
 
-/-- Write Y_j as E_j + X^(3^j). The distinguished variable is still X. -/
-noncomputable def inErrorCoordinates (J : ℕ) : Form J →+* Form J :=
-  evalZ (point (X none : Form J) (fun j ↦ X (some j) + X none ^ (3 ^ j.val)))
+/-- Write Y_j as E_j + X^wⱼ. The distinguished variable is still X. -/
+noncomputable def inErrorCoordinates (J : ℕ) [Weights J] : Form J →+* Form J :=
+  evalZ (point (X none : Form J) (fun j ↦ X (some j) + X none ^ (floorWeights J j)))
 
 /-- No X in the shifted polynomial means that the original polynomial is
 an integer polynomial in the errors alone. -/
@@ -30,7 +30,7 @@ theorem exists_expandErrors_of_degreeOf_zero (p : Form J)
     (h : (inErrorCoordinates J p).degreeOf none = 0) :
     ∃ E : ErrorForm J, expandErrors E = p := by
   let Z : Option (Fin (J + 1)) → ErrorForm J := point 0 X
-  let Y : Fin (J + 1) → Form J := fun j ↦ X (some j) - X none ^ (3 ^ j.val)
+  let Y : Fin (J + 1) → Form J := fun j ↦ X (some j) - X none ^ (floorWeights J j)
   let V : Option (Fin (J + 1)) → Form J := point (X none) Y
   refine ⟨evalZ Z (inErrorCoordinates J p), ?_⟩
   change evalZ Y (evalZ Z (inErrorCoordinates J p)) = p
@@ -42,7 +42,7 @@ theorem exists_expandErrors_of_degreeOf_zero (p : Form J)
     · simp only [Z, V, point, evalZ_X]
   rw [inErrorCoordinates, map_evalZ]
   have hid : (fun i ↦ evalZ V
-      (point (X none : Form J) (fun j ↦ X (some j) + X none ^ (3 ^ j.val)) i)) = X := by
+      (point (X none : Form J) (fun j ↦ X (some j) + X none ^ (floorWeights J j)) i)) = X := by
     funext i
     cases i <;> simp [V, point, Y]
   rw [hid]
@@ -53,6 +53,7 @@ theorem exists_expandErrors_of_degreeOf_zero (p : Form J)
     · exact fun i ↦ evalZ_X _ i
   rw [he, RingHom.id_apply]
 
+omit [Weights J] in
 /-- Primitivity rules out a common factor X. The witness works at all
 finite places, regardless of the sign of log |X|_p. -/
 theorem exists_X_free_term {G : Fin s → Form J}
@@ -154,9 +155,6 @@ theorem relation_weight_saving {ε L U V b c N n : ℝ}
   have hr := mul_lt_mul_of_pos_right hratio hL
   linarith only [hv, hu, hbc, hr]
 
-/-- Weights of the floor variables in the fixed transfer problem. -/
-def floorWeights (J : ℕ) (j : Fin (J + 1)) : ℕ := 3 ^ j.val
-
 /-- Maximum weighted degree of the nonzero terms, with empty support
 contributing zero. -/
 noncomputable def relationDegree (G : Fin s → Form J) : ℕ :=
@@ -166,7 +164,7 @@ noncomputable def relationDegree (G : Fin s → Form J) : ℕ :=
 Section 4 and Lemma 2.1. For each fixed cutoff, the total upper weight in
 equation (weights) cannot stay below a negative multiple of log X.
 The finite-place contribution is written as a double sum of logarithms. -/
-def RelationWeightEstimate (A : Base) (J : ℕ) : Prop :=
+def RelationWeightEstimate (A : Base) (J : ℕ) [Weights J] : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ T : Set ℕ, T.Infinite →
     ∀ (s : ℕ) (w : ℕ → Fin (s + 1) → ℤ),
     (∀ m ∈ T, Small A ε m (w m)) → (∀ m ∈ T, ∀ i, w m i ≠ 0) →
@@ -188,7 +186,7 @@ theorem primitiveRelationBound_of_weightEstimate (h : RelationWeightEstimate A J
   intro ε he T hT s w hsmall hnz G hG hp hrel i
   apply exists_expandErrors_of_degreeOf_zero
   by_contra hi
-  have hw : ∀ j, 0 < floorWeights J j := by intro j; unfold floorWeights; positivity
+  have hw : ∀ j, 0 < floorWeights J j := floorWeights_pos J
   have he' : 0 < min 1 ε := lt_min zero_lt_one he
   obtain ⟨M, hM, hratio⟩ := exists_monomialCount_ratio hw (relationDegree G) he'
   have hN : 0 < (monomialCount (floorWeights J) M : ℝ) :=

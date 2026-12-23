@@ -19,7 +19,7 @@ namespace FloorRigidity
 
 open Filter
 
-variable {A : Base} {J s t : ℕ} {S T : Set ℕ}
+variable {A : Base} {J s t : ℕ} [Weights J] {S T : Set ℕ}
 
 /-- A fixed relation on the entire set generates every relation that occurs
 infinitely often there. The multiplier is itself an integer polynomial. -/
@@ -32,7 +32,7 @@ def GeneratesRelations (A : Base) (T : Set ℕ) (v : ℕ → Fin s → ℤ)
 
 /-- The local weight argument in Lemma 4.1, restricted to a single primitive
 generator. All coordinates are nonzero and the kernel is already known. -/
-def PrimitiveRelationBound (A : Base) (J : ℕ) : Prop :=
+def PrimitiveRelationBound (A : Base) (J : ℕ) [Weights J] : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ (T : Set ℕ), T.Infinite →
     ∀ (s : ℕ) (w : ℕ → Fin (s + 1) → ℤ),
     (∀ m ∈ T, Small A ε m (w m)) → (∀ m ∈ T, ∀ i, w m i ≠ 0) →
@@ -67,6 +67,7 @@ private theorem independent_tail_elim {w : ℕ → Fin (s + 1) → ℤ}
     simpa only [weighted, Fin.sum_univ_succ, h0, map_zero, mul_zero, zero_add] using hm.2
   exact funext (Fin.cases h0 (fun i ↦ congrFun ht i))
 
+omit [Weights J] in
 private theorem weighted_eliminate (F G : Fin (s + 1) → Form J)
     (u : Fin (s + 1) → ℤ) (z : Option (Fin (J + 1)) → ℚ)
     (hF : weighted F u z = 0) (hG : weighted G u z = 0) :
@@ -77,6 +78,7 @@ private theorem weighted_eliminate (F G : Fin (s + 1) → Form J)
       exact Finset.sum_congr rfl fun _ _ ↦ by ring
     _ = 0 := by rw [hF, hG, mul_zero, mul_zero, sub_zero]
 
+omit [Weights J] in
 /-- Removing the common gcd leaves a tuple with the saturation property
 needed to turn polynomial cross-products into a polynomial multiplier. -/
 private theorem extract_primitive (R : Fin (s + 1) → Form J) (hR : R 0 ≠ 0) :
@@ -145,9 +147,9 @@ theorem exists_primitive_generator
   exact hs F (fun i ↦ sub_eq_zero.mp (congrFun hK i))
 
 /-- Evaluation at the tuple of errors, as a ring homomorphism. -/
-noncomputable def errorValue (A : Base) (J m : ℕ) : ErrorForm J →+* ℚ :=
+noncomputable def errorValue (A : Base) (J m : ℕ) [Weights J] : ErrorForm J →+* ℚ :=
   (evalZ (original J (A.X m))).comp
-    (evalZ (fun j ↦ (MvPolynomial.X (some j) : Form J) - MvPolynomial.X none ^ (3 ^ j.val)))
+    (evalZ (fun j ↦ (MvPolynomial.X (some j) : Form J) - MvPolynomial.X none ^ (floorWeights J j)))
 
 theorem errorValue_apply (m : ℕ) (E : ErrorForm J) :
     errorValue A J m E = evalZ (original J (A.X m)) (expandErrors E) := rfl
@@ -191,6 +193,7 @@ private theorem extend_or_represent
   rw [mul_comm, eq_neg_iff_add_eq_zero]
   simpa only [weighted, Fin.sum_univ_succ] using hrel.1 m hm
 
+omit [Weights J] in
 /-- Keep the old denominator on the new independent row and append a zero
 column to the rows of the tail. -/
 private theorem add_independent_row
@@ -206,6 +209,7 @@ private theorem add_independent_row
   | zero => simp [B, Fin.sum_univ_succ, hw, mul_comm]
   | succ j => simpa [B, Fin.sum_univ_succ] using hm j
 
+omit [Weights J] in
 /-- Clear both denominators simultaneously, including rows whose coefficients
 were zero. This step is valid for any evaluation homomorphism. -/
 private theorem add_dependent_row
@@ -283,23 +287,22 @@ theorem coefficientReduction_of_primitive
     fun m hmt ↦ (hu m (hTS hmt)).subtuple e, hm⟩
 
 /-- The fixed-scale nonvanishing statement, specialized to constant integer
-polynomials and the powers of three used by the transfer theorem. -/
+polynomials and the positive distinct weights of the transfer theorem. -/
 theorem FixedNonvanishing.form
-    (hnv : FixedNonvanishing A (fun j : Fin (J + 1) ↦ 3 ^ j.val))
+    (hnv : FixedNonvanishing A (floorWeights J))
     (p : Form J) (hp : p ≠ 0) :
     ∀ᶠ m in atTop, evalZ (original J (A.X m)) p ≠ 0 := by
-  have hd : Function.Injective (fun j : Fin (J + 1) ↦ (3 : ℕ) ^ j.val) :=
-    fun _ _ h ↦ Fin.ext ((pow_right_strictMono₀ (by decide : 1 < (3 : ℕ))).injective h)
+  have hd := floorWeights_injective J
   let q := MvPolynomial.map (Int.castRingHom ℚ) p
   have hq : q ≠ 0 :=
     (map_ne_zero_iff _ (MvPolynomial.map_injective _ Int.cast_injective)).mpr hp
-  have h := hnv hd (fun _ ↦ by positivity) q.totalDegree (fun _ ↦ q) (fun _ ↦ hq)
+  have h := hnv hd (floorWeights_pos J) q.totalDegree (fun _ ↦ q) (fun _ ↦ hq)
     (fun _ ↦ le_rfl) (fun _ ↦ tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop)
   simp only [q, MvPolynomial.eval_map] at h
   exact h
 
 theorem coefficientReduction_of_fixedNonvanishing
-    (hnv : FixedNonvanishing A (fun j : Fin (J + 1) ↦ 3 ^ j.val))
+    (hnv : FixedNonvanishing A (floorWeights J))
     (hprim : PrimitiveRelationBound A J) : CoefficientReduction A J t :=
   coefficientReduction_of_primitive hnv.form hprim
 

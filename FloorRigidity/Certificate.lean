@@ -20,6 +20,7 @@ theorem local_specialization {t J : ℕ} (a b m : ℕ) (hb : b ≠ 0)
       MvPolynomial.eval₂Hom (Int.castRingHom ℚ) z (F i)
     f w = 0 → ∃ (k : ℕ) (n : ℤ), (b : ℚ) ^ k * f v = p * (n : ℚ) := by
   intro x p y v w f h
+  let _ : FloorRigidity.Weights J := FloorRigidity.cubicWeights J
   have hv : v = FloorRigidity.original J x := by funext i; cases i <;> rfl
   have hw : w = FloorRigidity.rounded J x := by funext i; cases i <;> rfl
   rw [hw] at h

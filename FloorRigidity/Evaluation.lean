@@ -93,15 +93,38 @@ theorem local_shift_difference {b : ℕ} {x : ℚ} (hx : x ∈ away b) (P : ℤ)
 
 abbrev Form (J : ℕ) := MvPolynomial (Option (Fin (J + 1))) ℤ
 
-variable {J : ℕ}
+/-- Orders of the floors in the transfer theorem, with the modulus first. -/
+class Weights (J : ℕ) where
+  value : Fin (J + 1) → ℕ
+  initial : value 0 = 1
+  pos : ∀ j, 0 < value j
+  inj : Function.Injective value
 
-def floors (x : ℚ) (j : Fin (J + 1)) : ℤ := ⌊x ^ (3 ^ j.val)⌋
+/-- The three-stage application uses successive powers of three. -/
+@[instance_reducible] def cubicWeights (J : ℕ) : Weights J where
+  value j := 3 ^ j.val
+  initial := by simp
+  pos _ := by positivity
+  inj := fun _ _ h ↦ Fin.ext ((pow_right_strictMono₀ (by decide : 1 < (3 : ℕ))).injective h)
 
-def original (J : ℕ) (x : ℚ) : Option (Fin (J + 1)) → ℚ :=
+instance : Weights 2 := cubicWeights 2
+
+def floorWeights (J : ℕ) [Weights J] : Fin (J + 1) → ℕ := Weights.value
+
+@[simp] theorem floorWeights_zero (J : ℕ) [Weights J] : floorWeights J 0 = 1 := Weights.initial
+theorem floorWeights_pos (J : ℕ) [Weights J] : ∀ j, 0 < floorWeights J j := Weights.pos
+theorem floorWeights_injective (J : ℕ) [Weights J] : Function.Injective (floorWeights J) :=
+  Weights.inj
+
+variable {J : ℕ} [Weights J]
+
+def floors (x : ℚ) (j : Fin (J + 1)) : ℤ := ⌊x ^ (floorWeights J j)⌋
+
+def original (J : ℕ) [Weights J] (x : ℚ) : Option (Fin (J + 1)) → ℚ :=
   point x (fun j ↦ floors x j)
 
-def rounded (J : ℕ) (x : ℚ) : Option (Fin (J + 1)) → ℚ :=
-  shifted (fun j ↦ 3 ^ j.val) x ⌊x⌋ (fun j ↦ floors x j)
+def rounded (J : ℕ) [Weights J] (x : ℚ) : Option (Fin (J + 1)) → ℚ :=
+  shifted (floorWeights J) x ⌊x⌋ (fun j ↦ floors x j)
 
 @[simp] theorem rounded_zero (x : ℚ) : rounded J x (some 0) = 0 := by
   simp [rounded, shifted, point, floors, delta]
@@ -113,7 +136,7 @@ theorem equality_to_congruence {b : ℕ} {x : ℚ} (hx : x ∈ away b)
     (F : Fin t → Form J) (u : Fin t → ℤ) (h : weighted F u (rounded J x) = 0) :
     LocalMultiple b ⌊x⌋ (weighted F u (original J x)) := by
   have hd : LocalMultiple b ⌊x⌋ (weighted F u (original J x) - weighted F u (rounded J x)) :=
-    local_shift_difference hx ⌊x⌋ (fun j : Fin (J + 1) ↦ 3 ^ j.val) (floors x) F u
+    local_shift_difference hx ⌊x⌋ (floorWeights J) (floors x) F u
   rwa [h, sub_zero] at hd
 
 theorem power_equality_to_congruence (a : ℕ) {b : ℕ} (hb : b ≠ 0) (m : ℕ)

@@ -11,13 +11,13 @@ namespace FloorRigidity
 
 open Filter MvPolynomial
 
-variable {J t s : ℕ}
+variable {J t s : ℕ} [Weights J]
 
 abbrev ErrorForm (J : ℕ) := MvPolynomial (Fin (J + 1)) ℤ
 
-/-- Substitute Y_j - X^(3^j) for the j-th variable. -/
+/-- Substitute Y_j - X^wⱼ for the j-th variable. -/
 noncomputable def expandErrors (g : ErrorForm J) : Form J :=
-  evalZ (fun j ↦ (X (some j) : Form J) - X none ^ (3 ^ j.val)) g
+  evalZ (fun j ↦ (X (some j) : Form J) - X none ^ (floorWeights J j)) g
 
 theorem errors_invariant (x : ℚ) (g : ErrorForm J) :
     evalZ (rounded J x) (expandErrors g) = evalZ (original J x) (expandErrors g) := by
@@ -43,6 +43,7 @@ theorem LocalMultiple.mul {b : ℕ} {P : ℤ} {z w : ℚ} (h : LocalMultiple b P
   obtain ⟨q, hq, rfl⟩ := h
   exact ⟨w * q, (away b).mul_mem hw hq, by ring⟩
 
+omit [Weights J] in
 /-- A matrix identity at one point. The coefficients need not be independent. -/
 theorem recombine (F : Fin t → Form J) (M : Fin t → Fin s → Form J)
     (u : Fin t → ℤ) (v : Fin s → ℤ) (z : Option (Fin (J + 1)) → ℚ) (H : ℚ)
@@ -53,13 +54,13 @@ theorem recombine (F : Fin t → Form J) (M : Fin t → Fin s → Form J)
 
 /-- Independence along the sequence, stable on every infinite subsequence.
 No assertion of independence at a single rational point is made. -/
-def IndependentOn (A : Base) (J : ℕ) (S : Set ℕ) (v : ℕ → Fin s → ℤ) : Prop :=
+def IndependentOn (A : Base) (J : ℕ) [Weights J] (S : Set ℕ) (v : ℕ → Fin s → ℤ) : Prop :=
   ∀ G : Fin s → Form J, G ≠ 0 →
     {m ∈ S | weighted G (v m) (original J (A.X m)) = 0}.Finite
 
 /-- First input. On a further infinite set, the moving vector can be expressed
 in an independent family with a common denominator and numerators in the errors. -/
-def CoefficientReduction (A : Base) (J t : ℕ) : Prop :=
+def CoefficientReduction (A : Base) (J t : ℕ) [Weights J] : Prop :=
   ∀ (ε : ℝ), 0 < ε → ∀ (S : Set ℕ), S.Infinite → ∀ u : ℕ → Fin t → ℤ,
     (∀ m ∈ S, Small A ε m (u m)) →
     ∃ (T : Set ℕ) (s : ℕ) (v : ℕ → Fin s → ℤ)
@@ -72,7 +73,7 @@ def CoefficientReduction (A : Base) (J t : ℕ) : Prop :=
 
 /-- Second input. With independent moving coefficients a fixed polynomial
 congruence on the infinite set must be termwise divisible by the variable Y₀. -/
-def IndependentExclusion (A : Base) (J : ℕ) : Prop :=
+def IndependentExclusion (A : Base) (J : ℕ) [Weights J] : Prop :=
   ∀ (ε : ℝ), 0 < ε → ∀ (T : Set ℕ), T.Infinite → ∀ (s : ℕ) (v : ℕ → Fin s → ℤ),
     IndependentOn A J T v → (∀ m ∈ T, Small A ε m (v m)) → ∀ G : Fin s → Form J,
     (∀ m ∈ T, LocalMultiple A.b (A.P m) (weighted G (v m) (original J (A.X m)))) →

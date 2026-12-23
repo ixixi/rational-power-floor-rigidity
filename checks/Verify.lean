@@ -91,3 +91,28 @@ set_option pp.funBinderTypes true
 #print axioms Adelic.local_lower
 #check Base.localBox_lower
 #print axioms Base.localBox_lower
+
+#print Weights
+#print shifted
+#print LocalMultiple
+#check Base.exists_error_subtuple
+#print axioms Base.exists_error_subtuple
+#check relationWeightEstimate
+#print axioms relationWeightEstimate
+#check Base.coefficientReduction
+#print axioms Base.coefficientReduction
+#check independentExclusion
+#print axioms independentExclusion
+#check Base.transfer
+#print axioms Base.transfer
+#check transfer
+#print axioms transfer
+#check Base.three_stage
+#print axioms Base.three_stage
+#check General.eventual_nonvanishing
+#print axioms General.eventual_nonvanishing
+#check General.valuation_tendsto
+#print axioms General.valuation_tendsto
+
+#check Mixed.log_growth
+#print axioms Mixed.log_growth

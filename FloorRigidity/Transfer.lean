@@ -39,7 +39,7 @@ theorem P_pos (m : ℕ) : 0 < A.P m := by
 
 end Base
 
-variable {J t : ℕ}
+variable {J t : ℕ} [Weights J]
 
 def cost (u : Fin t → ℤ) : ℤ := ∏ i, max 1 |u i|
 
