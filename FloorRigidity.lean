@@ -10,6 +10,8 @@ public import FloorRigidity.RelationsEstimate
 public import FloorRigidity.Independent
 public import FloorRigidity.GeneralEvaluation
 public import FloorRigidity.MixedGrowth
+public import FloorRigidity.CommonDivisors
+public import FloorRigidity.AlgebraicSeparation
 
 @[expose] public section
 
@@ -62,3 +64,51 @@ theorem transfer (A : Base) {J t : ℕ} (w : Fin (J + 1) → ℕ)
   exact A.transfer F ε he
 
 end FloorRigidity
+
+namespace FloorCertificate
+
+open Filter
+
+/-- The transfer equivalence in the vocabulary of mathlib alone.
+The equation involving k and n expresses membership in P ℤ[1/b]. -/
+theorem transfer {J t : ℕ} (a b : ℕ) (hb : 1 < b) (ha : b < a) (hc : a.Coprime b)
+    (w : Fin (J + 1) → ℕ) (hw : w 0 = 1) (hp : ∀ j, 0 < w j) (hi : Function.Injective w)
+    (F : Fin t → MvPolynomial (Option (Fin (J + 1))) ℤ) {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ m : ℕ in atTop, ∀ u : Fin t → ℤ,
+      let x := ((a : ℚ) / b) ^ m
+      let p := ⌊x⌋
+      let y := fun j ↦ (⌊x ^ w j⌋ : ℚ)
+      let z : Option (Fin (J + 1)) → ℚ := fun i ↦ i.elim x y
+      let z' : Option (Fin (J + 1)) → ℚ := fun i ↦ i.elim (x - p)
+        (fun j ↦ y j - x ^ w j + (x - p) ^ w j)
+      let f := fun v ↦ ∑ i, (u i : ℚ) *
+        MvPolynomial.eval₂Hom (Int.castRingHom ℚ) v (F i)
+      ((∏ i, max 1 |u i| : ℤ) : ℝ) ≤ (p : ℝ) ^ (1 - ε) →
+        ((∃ (k : ℕ) (n : ℤ), (b : ℚ) ^ k * f z = p * (n : ℚ)) ↔ f z' = 0) := by
+  let A : FloorRigidity.Base := ⟨a, b, hb, ha, hc⟩
+  filter_upwards [FloorRigidity.transfer A w hw hp hi F he] with m hm
+  intro u x p y z z' f hu
+  have hz : z = FloorRigidity.point x y := by funext i; cases i <;> rfl
+  have hz' : z' = FloorRigidity.shifted w x p y := by funext i; cases i <;> rfl
+  have hr : FloorRigidity.LocalMultiple b p (f z) ↔ f z' = 0 := by
+    rw [hz, hz']
+    exact hm u hu
+  rw [← hr]
+  constructor
+  · rintro ⟨k, n, hn⟩
+    have h : (b : ℚ) ^ k ≠ 0 := pow_ne_zero _ (by exact_mod_cast A.b_pos.ne')
+    refine ⟨n / (b : ℚ) ^ k, ⟨k, n, mul_div_cancel₀ _ h⟩, ?_⟩
+    rw [← mul_div_assoc, eq_div_iff h, mul_comm, hn]
+  · rintro ⟨q, ⟨k, n, hn⟩, hq⟩
+    exact ⟨k, n, by rw [hq, ← hn]; ring⟩
+
+/-- The ordinary integer congruence for three consecutive cubic stages. -/
+theorem three_stage (a b : ℕ) (hb : 1 < b) (ha : b < a) (hc : a.Coprime b)
+    {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ m : ℕ in atTop, ∀ c d : ℤ,
+      let x := ((a : ℚ) / b) ^ m
+      ⌊x⌋ ∣ ⌊x ^ 9⌋ - d * ⌊x ^ 3⌋ - c →
+        (⌊x⌋ : ℝ) ^ (1 - ε) < ((max 1 |c| * max 1 |d| : ℤ) : ℝ) := by
+  exact FloorRigidity.Base.three_stage ⟨a, b, hb, ha, hc⟩ he
+
+end FloorCertificate

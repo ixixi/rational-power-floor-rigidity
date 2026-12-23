@@ -116,3 +116,39 @@ set_option pp.funBinderTypes true
 
 #check Mixed.log_growth
 #print axioms Mixed.log_growth
+
+#print Coefficient.Low
+#print General.rationalize
+#print Mixed.xDegree
+#check GcdFrame.integral_basis
+#print axioms GcdFrame.integral_basis
+#check GcdFrame.exists_frame
+#print axioms GcdFrame.exists_frame
+#check AlgebraicSeparation.ratios
+#print axioms AlgebraicSeparation.ratios
+#check AlgebraicSeparation.floors
+#print axioms AlgebraicSeparation.floors
+#check AlgebraicSeparation.chosen_scales
+#print axioms AlgebraicSeparation.chosen_scales
+#check AlgebraicSeparation.exists_scales
+#print axioms AlgebraicSeparation.exists_scales
+#check AlgebraicSeparation.over_adjoin
+#print axioms AlgebraicSeparation.over_adjoin
+#check GcdDimension.finrank_space_ge
+#print axioms GcdDimension.finrank_space_ge
+#check GcdDimension.exists_space_relative_bound
+#print axioms GcdDimension.exists_space_relative_bound
+#check GcdLift.exists_pair
+#print axioms GcdLift.exists_pair
+#check GcdTransform.isRelPrime_transform
+#print axioms GcdTransform.isRelPrime_transform
+#check Adelic.gcdEstimate
+#print axioms Adelic.gcdEstimate
+#check Gcd.outside_polynomials
+#print axioms Gcd.outside_polynomials
+#check General.gcd_tendsto
+#print axioms General.gcd_tendsto
+#check FloorCertificate.transfer
+#print axioms FloorCertificate.transfer
+#check FloorCertificate.three_stage
+#print axioms FloorCertificate.three_stage
