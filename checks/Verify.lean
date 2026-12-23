@@ -48,3 +48,46 @@ set_option pp.funBinderTypes true
 #print axioms scale_decomposition
 #print axioms exponentError_sublinear
 #print axioms correction_small
+
+#print ScaleBoxes
+#print RelationWeightEstimate
+#check Adelic.changeOfBasis
+#print axioms Adelic.changeOfBasis
+#check Adelic.changeOfBasis_finite
+#print axioms Adelic.changeOfBasis_finite
+#check Adelic.basisEstimate_scaled
+#print axioms Adelic.basisEstimate_scaled
+#check Filtration.splits_of_comparison
+#print axioms Filtration.splits_of_comparison
+#check Filtration.linearIndependent_of_splits
+#print axioms Filtration.linearIndependent_of_splits
+#check Base.scaleBoxes
+#print axioms Base.scaleBoxes
+#check Base.fixedNonvanishing
+#print axioms Base.fixedNonvanishing
+#check Base.form_nonvanishing
+#print axioms Base.form_nonvanishing
+#check Base.logPart_P
+#print axioms Base.logPart_P
+#check Base.short_multiple
+#print axioms Base.short_multiple
+#check Base.transfer_constant
+#print axioms Base.transfer_constant
+#check eventual_error_gap_all
+#print axioms eventual_error_gap_all
+#check exists_primitive_generator
+#print axioms exists_primitive_generator
+#check exists_error_subtuple
+#print axioms exists_error_subtuple
+#check exists_monomialCount_ratio
+#print axioms exists_monomialCount_ratio
+#check primitiveRelationBound_of_weightEstimate
+#print axioms primitiveRelationBound_of_weightEstimate
+#check coefficientReduction_of_weightEstimate
+#print axioms coefficientReduction_of_weightEstimate
+#check transfers_of_weights
+#print axioms transfers_of_weights
+#check Adelic.local_lower
+#print axioms Adelic.local_lower
+#check Base.localBox_lower
+#print axioms Base.localBox_lower
