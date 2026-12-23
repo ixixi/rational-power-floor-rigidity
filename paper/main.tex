@@ -1,0 +1,779 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=29mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{134B62}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\DeclareMathOperator{\wt}{wt}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries Multiscale rigidity and congruence transfer\\for integer parts of rational powers}
+\hypersetup{
+  pdftitle={Multiscale rigidity and congruence transfer for integer parts of rational powers},
+  pdfauthor={YURI ODAGIRI},
+  pdfsubject={Preprint}
+}
+\author{YURI ODAGIRI}
+\date{Preprint \enspace$\cdot$\enspace 23 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+\begin{abstract}
+Let $A=a/b>1$ be a nonintegral rational number in lowest terms,
+$X=A^m$ and $P=\floor X$. Fix integer polynomials $F_i$ in $X$ and
+the integer parts of finitely many positive integral powers of $X$,
+including $P$. Fix $\epsilon>0$. For all sufficiently large $m$ and
+all integers $u_i$ with $\prod_i\max(1,|u_i|)\le P^{1-\epsilon}$,
+the sum $\sum_i u_iF_i$ vanishes modulo $P$ in $\Z[1/b]$ if and only
+if it vanishes in $\Q$ upon setting $P=0$ while keeping the rounding
+errors fixed. In particular, every integer congruence
+$\floor{X^9}\equiv d\floor{X^3}+c\bmod P$ then satisfies
+$\max(1,|c|)\max(1,|d|)>P^{1-\epsilon}$.
+We use the Subspace Theorem to separate exponential scales and to
+control the multipliers. We also prove nonvanishing and gcd estimates
+for polynomials with coefficients of sublinear logarithmic height.
+\end{abstract}
+
+\section{The congruence and the exact identity}
+
+Throughout $A=a/b$ with coprime integers $a>b>1$. Write $R=\Z[1/b]$.
+Fix distinct positive integers $w_0=1,w_1,\ldots,w_J$ and put
+\[
+ X=A^m,\quad Y_j=\floor{X^{w_j}},\quad P=Y_0,\quad
+ E_j=Y_j-X^{w_j},\qquad \theta=X-P,\qquad \Delta_j=E_j+\theta^{w_j}.
+\]
+In particular $\Delta_0=0$. Use the same letters for formal variables
+when writing polynomials. For an integer vector $u$ let
+$\Ht(u)=\prod_i\max(1,|u_i|)$.
+
+\begin{theorem}[Transfer]\label{th:transfer}
+Fix $J,t\ge1$, $F_1,\ldots,F_t\in\Z[X,Y_0,\ldots,Y_J]$ and $\epsilon>0$.
+For every sufficiently large positive integer $m$ and every
+$u\in\Z^t$ with $\Ht(u)\le P^{1-\epsilon}$,
+\begin{equation}\label{eq:transfer}
+ \sum_i u_iF_i(X,Y)\in PR
+ \quad\Longleftrightarrow\quad
+ \sum_i u_iF_i(\theta,0,\Delta_1,\ldots,\Delta_J)=0\quad\text{in }\Q .
+\end{equation}
+The implication from right to left holds for every $m$ and every $u$.
+\end{theorem}
+
+The second point has a simple description in the coordinates
+$(Y_0,E_0,\ldots,E_J)$. The inverse change of variables
+$X=Y_0-E_0$, $Y_j=E_j+(Y_0-E_0)^{w_j}$ for $j\ge1$ is polynomial over
+$\Z$. Thus the specialization in \eqref{eq:transfer} takes $(P,E)$ to
+$(0,E)$, keeping all the errors fixed.
+
+To see the reverse implication, note that $P$ divides $X^d-(X-P)^d$ in $R$ for every $d\ge0$.
+The two points have the same image in $R/PR$, so their polynomial
+evaluations agree there. For $N\in\Z$ one has
+\[
+ N\in PR\quad\Longleftrightarrow\quad P\mid b^kN
+ \text{ in }\Z\text{ for some }k\ge0.
+\]
+This follows by clearing the denominator of the multiplier of $P$.
+When $\gcd(P,b)=1$, this is equivalent to $P\mid N$.
+
+\begin{example}
+Take $X=13/2$, $w_1=3$. Then $P=6$, $Y_1=274$ and $\Delta_1=-1/2$.
+The polynomial $2Y_1+1$ gives zero at the second point and $549$ at the
+first. We have $6\mid 2\cdot549$ and $6\nmid549$. Thus even for a
+polynomial in the floors alone the elementary implication requires care
+about the ring.
+\end{example}
+
+\begin{corollary}[Three stages]\label{cor:three}
+For every $\epsilon>0$, for all sufficiently large $m$, and for all $c,d\in\Z$,
+\[
+ \floor{X^9}\equiv d\floor{X^3}+c\pmod P
+ \quad\Longrightarrow\quad
+ \max(1,|c|)\max(1,|d|)>P^{1-\epsilon}.
+\]
+The congruence is an ordinary integer congruence. There is no primality
+condition on any of the floors.
+\end{corollary}
+
+Taking $m=3^n$ gives three consecutive terms of the sequence
+$\floor{A^{3^n}}$ associated with prime-representing constants
+of Mills type \cite[\S1]{Sa}. The exponent in Corollary~\ref{cor:three}
+is sharp. Let $C_m$ be the minimum of the product over all solutions.
+Taking $d=0$ and a least absolute residue for $c$ gives $C_m\le P/2$
+for $P\ge2$. Hence $\log C_m/\log P\to1$.
+
+In Theorem~\ref{th:transfer} the multipliers may grow exponentially in
+$m$. For example, one can reach $\floor{P^{1-\epsilon}}$ with all
+others equal to $1$, for any fixed $0<\epsilon<1$. At $\epsilon=0$
+the constant form $1$ with multiplier $P$ already violates the forward
+implication.
+
+\paragraph{Proof outline.}
+Corollary~\ref{cor:fixed} rules out persistent polynomial relations
+among $X$ and the floors and bounds the valuation of $P$ at each fixed
+prime. Section~\ref{sec:reduction} reduces the multipliers to an
+independent subtuple using rational functions of the errors alone.
+For independent multipliers, Section~\ref{sec:ind} shows that the
+congruence forces each polynomial to be divisible by $Y_0$. This gives
+the required vanishing at $Y_0=0$. The gcd estimate in
+Theorem~\ref{th:gcd} is a separate application of the same separation
+of scales.
+
+\paragraph{Related questions.}
+Theorem numbers in citations refer to the indicated arXiv versions.
+Corvaja and Zannier \cite[Theorem~1]{CZ} show that if powers of a real
+algebraic number greater than one come exponentially close to integers
+infinitely often, some positive power is a Pisot number. Their Main
+Theorem allows an integer multiplier. Kumar and Prasad
+\cite[Theorem~1.3]{KP} study sums of powers of a nondegenerate tuple
+of algebraic numbers with a common integer multiplier and moving
+coefficients of sublinear logarithmic height. In \eqref{eq:transfer}
+the polynomials involve the floors themselves. One floor supplies
+the modulus and the integer multipliers vary subject to a product bound.
+
+\section{The height estimate and independent scales}\label{sec:scale}
+
+For $q\in\Q$ let $h(q)=\log\max(|u|,v)$ when $q=u/v$ is in lowest
+terms with $v>0$. Normalize $|p|_p=p^{-1}$ and use the ordinary absolute
+value at infinity. Let $S$ be a fixed finite set of places containing
+infinity and every prime dividing $ab$. An $S$-integer is a rational
+number integral at every place outside $S$.
+
+We frequently refine an infinite sequence of indices. Given finitely
+many rational sequences, enumerate all rational polynomials in them.
+At each step keep an infinite set on which the polynomial is either
+always zero or never zero. Along an increasing diagonal subsequence each
+test eventually has a constant outcome. Modulo eventual equality the
+resulting ring is a domain, and its fraction field can be evaluated
+after discarding finitely many indices for any fixed finite list of
+functions. Every nonzero function stays nonzero on every further
+subsequence, up to finitely many exceptions. We call such a choice
+\emph{generic}. This is the function field of the corresponding
+irreducible tail closure. We use algebraic independence only in this
+field of sequences.
+
+\begin{lemma}[Change of basis]\label{lem:st}
+Let $n\ge1$. Suppose that each nonzero rational linear combination of
+the coordinates of $z_N\in\Q^n$ is eventually nonzero, and $h(z_{N,i})=O(N)$.
+Suppose $D_N z_N/g_N$ is $S$-integral, where $D_N,g_N$ are positive
+integers, $\log D_N=o(N)$, and $g_N$ is supported outside $S$.
+For each $v\in S$ choose a fixed basis $\mathcal B_v$ of rational linear
+forms in $n$ variables. Then
+\begin{equation}\label{eq:st}
+ n\log g_N\ \le\
+ \sum_{v\in S}\sum_{L\in\mathcal B_v}\log|L(z_N)|_v + o(N).
+\end{equation}
+This also holds for a choice among finitely many lists of bases.
+\end{lemma}
+
+\begin{proof}
+The projective height $H(z)=\prod_v\max_i|z_i|_v$ is unchanged by
+scalar multiplication and its logarithm is at most $\sum_i h(z_i)$.
+Replacing $z_N$ by $D_N z_N/g_N$ adds
+$n\sum_{v\in S}\log|D_N/g_N|_v\le n\log D_N-n\log g_N$ to the sum.
+A failure with a fixed positive linear margin
+would therefore give a product at most $\exp(-\eta N)$, hence at most
+$H(z_N)^{-\delta}$ for some $\delta>0$. In dimension at least two the
+$S$-integer form of Schlickewei's theorem \cite[Theorem~2.3$^\prime$]{B}
+puts these vectors in finitely many proper rational subspaces. One
+subspace would recur infinitely often. For $n=1$ apply the product
+formula to the nonzero $S$-integer, allowing a constant factor for the
+chosen forms. A finite choice of lists can be frozen on a subsequence.
+\end{proof}
+
+Fix $s\ge1$. Let $n_i=n_i(N)$ be positive integers with
+$n_i/N\to\lambda_i$ and $0<\lambda_1<\cdots<\lambda_s$. Choose a basis of the rational span of the limits
+and rescale it to positive numbers $\rho_1,\ldots,\rho_r$ such that
+$\lambda_i=\sum_j w_{ij}\rho_j$ with $w_{ij}\in\Z$.
+One can take a basis from the limits and divide by a common denominator.
+Set
+\begin{align*}
+ m_j&=\floor{N\rho_j}, & U_j&=A^{-m_j},&
+ C_i&=A^{n_i-\sum_jw_{ij}m_j},\\
+ B_i&=A^{n_i}=C_i U^{-w_i},&
+ T_i&=\floor{B_i},& V_i&=T_i/B_i .
+\end{align*}
+The exponent in $C_i$ is $o(N)$, hence $h(C_i)=o(N)$. Let $c$ be
+any fixed finite tuple of rational sequences of height $o(N)$, enlarged
+to include the $C_i$. On a generic subsequence for $(c,U,T)$ put
+$K=\Q(c)$.
+
+\begin{theorem}[Separation of scales]\label{th:scales}
+The elements $U_1,\ldots,U_r,T_1,\ldots,T_s$ are algebraically independent
+over $K$. The conclusion holds also with $V$ in place of $T$.
+\end{theorem}
+
+\begin{proof}
+Assume a nonzero polynomial relation in $U,V$. Take a rational basis
+$g_l$ of the span of its coefficients in $K$. Choose a box
+$0\le\nu_j\le a_j$, $0\le\alpha_i\le b_i$ containing its support
+and consider the two lists
+\[
+       g_l U^\nu V^\alpha,\qquad g_l U^\nu (V-1)^\alpha .
+\]
+They span the same rational space of functions. Assign to either column
+the number $D=\nu\cdot\rho+\alpha\cdot\lambda$.
+At finite places the first list has logarithms bounded above by
+$ND\log|b/a|_v+o(N)$, since the $T_i$ are integral.
+At infinity the second has the same bound since $|V_i-1|\le B_i^{-1}$.
+Each $g_l$ has height $o(N)$ by the elementary height inequalities for
+a fixed rational function. Outside $S$ only the $g_l$ can require
+denominators. Thus any extracted basis gives coordinates satisfying
+Lemma~\ref{lem:st} with $g_N=1$.
+
+Write $L,M$ for the minimum and maximum sums of $D$ over extracted
+bases of the first list, and $L',M'$ for the second. The subspaces
+spanned by columns with $D\le d$ coincide for every $d$, by expansion
+in both directions. Greedily scanning columns in increasing order attains
+the rank of every such subspace at the corresponding cutoff. This
+minimizes the sum, so $L=L'$. Use a minimizing basis at $p\mid a$, a
+maximizing one at $p\mid b$, and a maximizing shifted basis at infinity.
+All changes of basis are over $\Q$ and fixed. Dividing \eqref{eq:st} by
+$N$ gives
+\[
+ 0\le L\log a-M\log b-M'\log A
+   =-(M-L)\log b-(M'-L')\log A\le0 .
+\]
+Consequently all bases of each list have the same weight sum. Express a
+column in an extracted basis. Each basis column used with nonzero
+coefficient can be exchanged for it, so they have the same weight.
+Every relation therefore splits into relations of single weights in
+either list.
+
+Let $W_{\Q}$ be the formal vector space on the first list, treating
+the $g_l$ as basis labels. The second list is another basis by binomial
+expansion. Let $R_0$ be the kernel of evaluation in the sequence field.
+Extend both spaces to $\R$. By the splitting just proved, the two
+diagonal weight operators preserve $R_{0,\R}$. In the original
+coordinates they are
+\[
+ D_0=\sum_j\rho_j U_j\partial_{U_j}
+       +\sum_i\lambda_i V_i\partial_{V_i},\qquad
+ D_1=D_0-\sum_i\lambda_i\partial_{V_i}.
+\]
+Repeated commutation of $D_0-D_1$ with $D_0$ gives, up to sign,
+$\sum_i\lambda_i^k\partial_{V_i}$ for $k=1,\dots,s$.
+The coefficient matrix is invertible since the $\lambda_i$ are distinct
+and positive. Thus each $\partial_{V_i}$ preserves $R_{0,\R}$ and,
+having rational matrix, also $R_{0,\R}\cap W_{\Q}=R_0$.
+Differentiating according to
+a monomial of maximal total $V$-degree leaves a nonzero polynomial in
+$U$ over $K$ as a relation. For distinct $\nu$, the slopes
+$-(\nu\cdot\rho)\log A$ are distinct, while each nonzero coefficient
+has logarithmic absolute value $o(N)$. The term of greatest slope cannot
+cancel. This proves the claim for $V$, and the invertible Laurent
+substitution $T_i=C_i U^{-w_i}V_i$ proves it for $T$.
+\end{proof}
+
+The choice of scales matters. For $n_1=N,n_2=2N$ the powers themselves
+satisfy $B_2=B_1^2$. For adjacent exponents $N,N+1$, the integer
+$bT_2-aT_1$ is bounded, giving a relation with bounded moving constant
+term. The distinct-limit hypothesis excludes this second example.
+
+\section{Nonvanishing, local sizes and common divisors}
+
+\begin{corollary}\label{cor:fixed}
+For the scales of Section~\ref{sec:scale}, any sequence of nonzero
+rational polynomials in $T$ of bounded degree with coefficient heights
+$o(N)$ is eventually nonzero on evaluation. For integer polynomials of
+this kind and each fixed prime $p$, the valuation of the value is $o(N)$.
+
+Fix distinct positive integers $d_i$ and put $T_i=\floor{X^{d_i}}$.
+Let $f_m$ be nonzero rational polynomials in $(X,T)$ of uniformly
+bounded total degree with coefficient heights $o(m)$. Then
+$f_m(X,T)\ne0$ for all sufficiently large $m$. Writing $e_m$ for the
+$X$-degree after $T_i=Z_i+X^{d_i}$ with the $Z_i$ held fixed, we have
+\[
+ \log|f_m(X,T)|=e_m\log X+o(m).
+\]
+\end{corollary}
+
+\begin{proof}
+On a hypothetical infinite exceptional set take a generic subsequence
+including all the coefficients in $c$. Some fixed coefficient is nonzero
+throughout after refinement, since the support is bounded. Apply
+Theorem~\ref{th:scales}. In the fixed case use $N=m,\rho_1=1$ and
+$w_{i1}=d_i$, so $U_1=X^{-1}$. Clearing a power of $U_1$ retains a
+nonzero polynomial.
+
+To obtain the size assertions, work along a generic subsequence of any
+proposed exceptions. In the two lists of the preceding proof take
+independent coefficient functions $g_l$ spanning all coefficients needed.
+One may enlarge the box and allow a fixed negative lower endpoint for
+each $\nu_j$, since the $U_j$ are units. Both lists are now bases by
+Theorem~\ref{th:scales}, and the sum of all upper weights over $S$ is
+zero. At a chosen place replace one term of largest upper weight in
+the support of the polynomial by that polynomial. This is an invertible
+rational basis change after expansion in the $g_l$. A loss of $\eta N$
+from that upper weight would violate Lemma~\ref{lem:st}.
+
+At a finite place include $p$ in $S$ and expand each $T_i$ as
+$C_i U^{-w_i}V_i$. Every term has $D=0$ since $w_i\cdot\rho=\lambda_i$.
+At infinity in the fixed case use
+$Z_i=T_i-X^{d_i}=U_1^{-d_i}(V_i-1)$, so $X^k Z^\alpha$ has $D=-k$.
+The upper bounds follow from the triangle inequality and the lower
+bounds follow from the replacement argument. Here and below a moving
+support or degree can be fixed on a subsequence.
+\end{proof}
+
+For example, write $\|x\|$ for the distance to the nearest integer.
+For fixed distinct positive integers $d_1,d_2$, the growth estimate
+in Corollary~\ref{cor:fixed} applied to $Z_1-Z_2+j_m$ with a suitable
+$j_m\in\{-1,0,1\}$ gives
+$\log\|X^{d_2}-X^{d_1}\|=o(m)$. For $A=3/2$, Stephan
+\cite[Theorem~4.5]{St} allows arbitrary gaps between the exponents.
+For each rational $0<\vartheta<1$ only finitely many pairs $2\le k<l$
+satisfy $\|(3/2)^l-(3/2)^k\|\le\vartheta^l$.
+
+\begin{theorem}[Common divisors]\label{th:gcd}
+For the general scales of Section~\ref{sec:scale}, let $F_N,G_N$ be
+nonzero integer polynomials in $T$ of uniformly bounded degree and
+coefficient heights $o(N)$. Suppose they are relatively prime over
+$\Q$ at every index. Then
+\[
+ \log\gcd\bigl(F_N(T),G_N(T)\bigr)=o(N).
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose $\log\gcd(F_N(T),G_N(T))\ge\eta N$ infinitely often for some
+$\eta>0$. Pass to a generic subsequence of these indices with all
+coefficients included in $c$. The polynomials $F,G$ over $K$ are
+coprime. A factorization exhibiting a common nonconstant factor would
+specialize to such a factorization for all sufficiently large indices
+by keeping the relevant denominators and one positive-degree coefficient
+nonzero. A nonzero constant polynomial already gives the bound.
+
+Substitute $T_i=C_iU^{-w_i}V_i$ and multiply each Laurent polynomial
+by a monomial in $U$ so its smallest exponent in each $U_j$ is zero.
+Call the results $f,g\in K[U,V]$. They remain coprime. Indeed adjoining
+indeterminates and inverting the $U_j$ preserves coprimality by unique
+factorization, the substitution is an automorphism over $K[U^{\pm1}]$,
+and neither result is divisible by a $U_j$. The monomials used in
+clearing are units outside $S$. The new coefficients are polynomial
+functions of $c$ of bounded degree. Enlarge the list $c$ by them so
+that they have degree at most one in the new list.
+
+Put $n=r+s\ge2$ and $N_D=\binom{D+n}{n}$. Let $B_L$ be the rational
+span of all monomials of total degree at most $L$ in $c$, of dimension
+$b_L$. With $D$ large and fixed choose $L$ with
+$b_{L-1}\ge(1-D^{-2})b_L$. Otherwise the sequence $b_L$ would grow
+exponentially, although the monomial count bounds it polynomially.
+Let $d,e$ be the total degrees of $f,g$. In the space of polynomials
+in $(U,V)$ of degree at most $D$ with coefficients in $B_L$, take
+\[
+ W=f B_{L-1}[U,V]_{\le D-d}+g B_{L-1}[U,V]_{\le D-e},
+\]
+where the notation prescribes a coefficient space. Over $K$ the kernel
+of $(u,v)\mapsto uf+vg$ consists of $(hg,-hf)$ with
+$\deg h\le D-d-e$. Project this kernel injectively onto $N_{D-d-e}$
+of its monomial coordinates by taking independent coordinate rows.
+After restricting coefficients to $B_{L-1}$ its rational dimension is
+at most $b_{L-1}N_{D-d-e}$. Thus
+\[
+ \dim_{\Q} W\ge b_{L-1}(N_{D-d}+N_{D-e}-N_{D-d-e})
+          =b_LN_D-O(b_LD^{n-2}),
+\]
+by the second finite difference of the polynomial $N_D$.
+
+Multiply $f$ and $g$ by the indicated monomials and by elements of
+a fixed rational basis of $B_{L-1}$. Extract a rational basis of $W$
+from these generators and let $z_N$ be its evaluation vector.
+Evaluation in the sequence field is injective by
+Theorem~\ref{th:scales}. Each coordinate has height $O_{D,L}(N)$,
+since $U,V$ have heights $O(N)$ and the coefficients have heights
+$o(N)$. Let $D_N$ be the product of the denominators of the evaluated
+basis of $B_{L-1}$, so $\log D_N=o(N)$. Let $g_N$ be the part of
+$\gcd(F_N(T),G_N(T))$ supported outside $S$. There the $U_j$ are units
+and the $V_i$ are integral. Hence $D_N z_N/g_N$ is $S$-integral.
+
+Use the weights of Section~\ref{sec:scale} with a rational basis of
+$B_L$ in place of the $g_l$. The shift at infinity preserves the total
+degree cutoff. At each place order this full basis by increasing upper
+weight, fixing ties once and for all. Intersect the successive initial
+spans with $W$, extending a rational basis at each dimension increase.
+This gives fixed changes of basis for Lemma~\ref{lem:st}.
+Each added vector costs at most the current upper weight plus $o(N)$.
+The full sum of weights is zero. Each omitted term costs $O(DN)$ and
+there are $O(b_LD^{n-2})$ omissions per place. Consequently
+\[
+ (\dim W)\log g_N\le O(b_LD^{n-1}N)+o_{D,L}(N).
+\]
+The implied constant in the first term is independent of $D,L$.
+The primes in $S$ contribute $o(N)$ by Corollary~\ref{cor:fixed}.
+Divide by $N\dim W$ and let $N$ tend to infinity on the subsequence.
+This gives $\eta\le O(1/D)$ for arbitrarily large $D$, a contradiction.
+\end{proof}
+
+\paragraph{Comparison with gcd estimates for units.}
+Grieve and Wang \cite[Theorems~1.2, 3.1 and 3.2]{GW} treat moving
+coprime polynomials of fixed positive degrees and slow height growth
+at $S$-units. They obtain a bound on an infinite subsequence or an
+exception involving translates of proper algebraic subgroups by points
+of small height. Their estimate outside $S$ already allows both constant
+terms to vanish. The estimate at places in $S$
+uses a nonzero constant term. The dimension count and ordering of
+monomials above parallel \cite[\S3.3]{GW}. Here we use rational
+coefficient spaces $B_L$ and different bases in $V$ and $V-1$.
+Corollary~\ref{cor:fixed} controls the places in $S$ directly.
+
+Xiao \cite[Definition~1.2 and Theorem~1.3]{Xi} treats fixed coprime
+polynomials that do not both vanish at the origin, evaluated at almost
+$S$-units. In that notation our tuple of floors satisfies
+\[
+ h_{\bar S}(T)\ge h_{\bar S}(T_s)
+ =\log T_s-\sum_{p\in S,\ p<\infty}v_p(T_s)\log p
+ =\log T_s+o(N)
+\]
+by Corollary~\ref{cor:fixed}. Since $h(T)=\log T_s$ eventually and
+$\log T_s\sim\lambda_s N\log A$, the condition
+$h_{\bar S}(T)\le\delta h(T)$ fails eventually for every fixed $0<\delta<1$.
+
+\section{Reducing the moving coefficients}\label{sec:reduction}
+
+Return to the fixed $w_j$ of Section~1 and use $m$ for the height
+parameter. Write $L=\log X$ and
+\[
+ R_S(z)=\prod_{p\notin S}p^{v_p(z)}\quad(0\ne z\in\Z).
+\]
+Corollary~\ref{cor:fixed} gives $\log R_S(P)=L+o(L)$, since
+$P=X+O(1)$ and $v_p(P)=o(m)$ for each fixed $p$.
+
+Give $X$ weight one and $Y_j$ weight $w_j$. Let $\Lcal_M$ be the
+rational polynomial space of weighted degree at most $M$, of dimension
+$N_M$. It has monomial bases in both $(X,Y)$ and $(X,E)$, since the
+change of coordinates preserves the filtration. At finite $v$ give
+$X^kY^\alpha$ the logarithmic upper bound $k\log|X|_v$, and at infinity
+give $X^kE^\alpha$ the bound $kL$. The full sum over $S$ is zero.
+For a nonzero fixed polynomial $G$ write $h_v(G)$ for the maximum of
+these bounds in its expansion at $v$. Fixed rational coefficients and
+finite sums cost at most $O_M(1)$ in these estimates.
+
+We will use $N_M\asymp M^{J+2}$ and
+$N_M-N_{M-D}=O_D(M^{J+1})$ for fixed $D$. The first estimate follows
+by enclosing and inscribing boxes. For the second, after fixing the
+$Y$-exponents only $D$ possible $X$-exponents can occur in the
+difference. A superscript $0$ will mean that $Y_0$ is absent, so
+$N_M^0=O(M^{J+1})$.
+
+Call integer sequences $v_1,\ldots,v_s$ \emph{independent on} an
+infinite set $T$ if for every fixed nonzero tuple of integer polynomials
+$G_i(X,Y)$ the sum $\sum_i v_i G_i(X,Y)$ has only finitely many zeros
+on $T$. This definition is unchanged with rational polynomial coefficients.
+
+\begin{lemma}[Coefficient reduction]\label{lem:red}
+Fix $\epsilon>0$ and an integer $t\ge1$. Suppose $u(m)\in\Z^t$ satisfies
+$\Ht(u(m))\le P^{1-\epsilon}$ on an infinite set of positive integers $m$.
+On an infinite subset $T$ there is an independent subtuple $v$ of $u$
+and there are fixed integer polynomials $H,M_{ji}$ in the errors such that
+\begin{equation}\label{eq:matrix}
+ H(E)\ne0,\qquad H(E)u_j=\sum_i M_{ji}(E)v_i\qquad(m\in T).
+\end{equation}
+The empty subtuple is allowed.
+\end{lemma}
+
+\begin{proof}
+Fix the set of zero entries on an infinite subset and discard them.
+They can later be restored by zero rows. Take a generic subsequence
+for $(X,Y,u)$. By Corollary~\ref{cor:fixed} its field contains
+$K_0=\Q(X,Y)$, a rational function field. Take a maximal
+$K_0$-linearly independent subtuple indexed by $B$. This gives the
+required independence on the sequence. If all entries were zero, take $H=1$ and $s=0$.
+
+For each $j\notin B$ among the retained indices let $I=B\cup\{j\}$.
+There is a unique relation up to scale, say $\sum_{i\in I}u_iG_i=0$,
+with polynomial coefficients having no common nonconstant divisor and
+$G_j\ne0$. We show that each $G_i$ belongs to $\Q[E]$.
+
+Use symbols $e_i$ and consider
+$\bigoplus_{i\in I}e_i\Lcal_M$. Put $D=\max_{G_i\ne0}\deg_{\wt}G_i$.
+The space of relations in this direct sum is precisely
+$(\sum_i e_iG_i)\Lcal_{M-D}$. Indeed a rational-function multiplier
+giving polynomial entries has constant denominator in lowest terms
+by primitivity, and weighted degrees add under multiplication.
+Give $e_i$ the extra weight $\log|u_i|_v$. Take largest weight first,
+breaking ties by a fixed lexicographic order on indices and exponents.
+This order is compatible with multiplication by a monomial, including
+at primes with $\log|X|_v<0$. The leading terms of the relation times
+the $N_{M-D}$ monomials are distinct. Deleting these columns leaves a
+basis of the quotient by triangular elimination.
+
+At each place the sum of removed weights is the sum for the multipliers
+plus $N_{M-D}$ times the leading weight of the relation. The multiplier
+sums cancel over $S$. The remaining upper weight is therefore
+\begin{equation}\label{eq:weights}
+ N_M\sum_{i\in I}\log R_S(u_i)
+ -N_{M-D}\sum_{v\in S}\max_{i:G_i\ne0}
+       \bigl(h_v(G_i)+\log|u_i|_v\bigr).
+\end{equation}
+If any $G_i$ written in $X,E$ has positive $X$-degree, the
+infinite-place maximum is at least $L$. At $p\mid a$ at least one $G_i$
+has a term free of $X$ by primitivity. At the other finite places at
+least one term has nonnegative weight. Thus the maximum at each finite
+place is at least $\sum_i\log|u_i|_p$ since each summand is nonpositive.
+Writing $s_i=\log(|u_i|/R_S(u_i))\ge0$ gives the upper bound
+\[
+ N_M\sum_i\log|u_i|-N_{M-D}L-(N_M-N_{M-D})\sum_i s_i .
+\]
+On an infinite admissible set $\epsilon\le1$, and the first sum of
+logarithms is at most $(1-\epsilon)L$. Fix $M$ so large that
+$N_{M-D}/N_M>1-\epsilon/2$. The resulting negative multiple of $L$
+contradicts Lemma~\ref{lem:st} applied to a fixed quotient basis.
+Indeed the coordinates are $S$-integral up to fixed denominators,
+have height $O_M(m)$ and have no recurring rational linear relation.
+There are only finitely many choices of leading columns for fixed $M$,
+so all changes of basis may be fixed on a further subsequence.
+
+This proves the assertion about $G_i$. Multiplying the denominators
+from the finitely many relations and clearing rational constants gives
+\eqref{eq:matrix}. Nonzero polynomials in $E$ evaluate to nonzero values
+eventually by Corollary~\ref{cor:fixed}. Delete the finite exceptions.
+\end{proof}
+
+\section{Congruences with independent coefficients}\label{sec:ind}
+
+\begin{lemma}\label{lem:ind}
+Fix $\epsilon>0$. Suppose $v_1,\ldots,v_s$ are independent on an
+infinite set $T$ of positive integers and
+$\Ht(v)\le P^{1-\epsilon}$ there. If fixed $G_i\in\Z[X,Y]$ satisfy
+$\sum_i v_iG_i(X,Y)\in PR$ throughout $T$, then every $G_i$ is
+divisible by the variable $Y_0$.
+\end{lemma}
+
+\begin{proof}
+Put $f_i=G_i|_{Y_0=0}$. The same congruence holds since $Y_0=P$.
+Suppose some $f_i$ is nonzero. Then $s\ge1$ and all $v_i$ can be
+taken nonzero by independence. Let $D$ be the maximum weighted degree
+of the nonzero $f_i$. With the same formal symbols as before consider
+\[
+ W_M=\bigoplus_{i=1}^s Y_0 e_i\Lcal_{M-1}
+       \ \oplus\ \Big(\sum_i e_if_i\Big)\Lcal^0_{M-D}
+       \quad\subseteq\quad \bigoplus_{i=1}^s e_i\Lcal_M.
+\]
+The second summand is free of $Y_0$, and its displayed multiplier map
+is injective. Thus $n_M=\dim W_M=sN_{M-1}+N^0_{M-D}=sN_M+O(N_M/M)$.
+Let $z_m$ be the vector obtained by evaluating the indicated monomial
+multiples with $e_i=v_i$. Each coordinate has height $O_M(m)$ since
+$1\le|v_i|\le P\le X$, $h(X)=m\log a$ and $0<Y_j\le X^{w_j}$.
+Every nontrivial fixed rational linear combination is eventually
+nonzero by independence. The congruence makes $z_m/R_S(P)$
+$S$-integral. Thus we apply Lemma~\ref{lem:st} to $z_m$ with $D_m=1$
+and $g_m=R_S(P)$.
+
+At each place use the order of Section~\ref{sec:reduction}, with the
+additional weights $\log|v_i|_v$. Select a basis of $W_M$ with distinct
+leading columns. We count the missing $X$-exponents relative to the
+full direct sum. At finite places the first summand accounts for all
+columns containing $Y_0$. In each remaining copy the sum of $X$-exponents
+is exactly
+\[
+ \sum_{k+\sum_{j\ge1} w_j\alpha_j\le M} k=N_{M-1}.
+\]
+Indeed $k-1$ splits in $k$ ways between the exponents of $X$ and $Y_0$,
+both of weight one. The second summand uses distinct multiples of the
+leading column of $\sum_i e_i f_i$. Their sum of $X$-exponents is
+$N_{M-D-1}+O_D(N_M/M)$, the error coming from the fixed shift in
+each of $N^0_{M-D}$ exponents. The missing sum at each finite place is
+therefore $(s-1)N_M+O_D(N_M/M)$.
+
+At infinity use $Y_0=X+E_0$. Multiplying by $X+E_0$ all monomials
+of weight at most $M-1$ in $X,E$ produces leading columns covering
+every positive $X$-exponent in each copy. Extend this echelon family
+by eliminating the second summand against it. All missing exponents
+are zero. For fixed $M$ only finitely many column orders are possible.
+Elimination for each order is performed over $\Q$ on the fixed formal
+space, yielding fixed independent linear forms on the evaluation vector.
+
+At every place there are $O(N_M/M)$ missing columns. Their contributions
+from the multipliers total $O((N_M/M)L)$ in absolute value since
+$1\le |v_i|\le P$. Using $\sum_{p\in S,\ p<\infty}\log|X|_p=-L$,
+the full weight minus the omitted weight and the common divisor term
+in \eqref{eq:st}, divided by $N_M$, is at most
+\[
+ \sum_i\log R_S(v_i)+(s-1)L-s\log R_S(P)+O(L/M)+O_M(1).
+\]
+The first sum is at most $(1-\epsilon)L$. As $\log R_S(P)=L+o(L)$,
+we may first fix $M$ large and then let $m$ grow, obtaining a negative
+linear margin in \eqref{eq:st}. This contradiction proves $f_i=0$
+for every $i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:transfer}]
+If the forward implication fails for arbitrarily large $m$, choose a
+witness $u$ for each such index. Apply Lemma~\ref{lem:red} and multiply
+the congruence by $H(E)\in R$. With
+$G_i=\sum_j M_{ji}(Y-X^w)F_j(X,Y)$ we get
+$\sum_i v_iG_i\in PR$. The subtuple has cost at most $\Ht(u)$.
+Lemma~\ref{lem:ind} gives $Y_0\mid G_i$ as a polynomial identity.
+Evaluate at $(\theta,0,\Delta_1,\ldots,\Delta_J)$. Each error variable
+is unchanged, including $-\theta=E_0$. Multiplying by $v_i$ and summing
+now yields
+\[
+  H(E)\sum_j u_j F_j(\theta,0,\Delta_1,\ldots,\Delta_J)=0 .
+\]
+Cancel the nonzero $H(E)$ in $\Q$. This contradicts the choice of
+the witnesses and proves the asserted uniformity.
+\end{proof}
+
+\section{An elementary denominator obstruction}\label{sec:three}
+
+\begin{proposition}\label{prop:den}
+Let $x=a'/b'$ be a fraction in lowest terms, with $b'\ne0$. For arbitrary
+integers $p,q,r,c,d$, the equality
+\[
+ r-x^9+(x-p)^9=d\bigl(q-x^3+(x-p)^3\bigr)+c
+\]
+implies $(b')^8\mid 9^8p$.
+\end{proposition}
+
+\begin{proof}
+The binomial theorem after multiplication by $(b')^8$ gives
+\[
+ (b')^8(r-dq-c)=p\bigl(9(a')^8+b'k\bigr)
+\]
+for an integer $k$. Indeed all terms after the linear term in $p$
+from the ninth power acquire a factor $b'$, as do all terms from the
+cube difference. Put $z=9(a')^8$. Since $z+b'k$ divides
+$z^8-(-b'k)^8$, we get $(b')^8\mid pz^8$. Cancel the power of $a'$ by
+coprimality.
+\end{proof}
+
+\begin{corollary}\label{cor:error}
+For $w_1=3,w_2=9$ and $A<b^8$, all sufficiently large $m$ satisfy
+$\Delta_2\ne d\Delta_1+c$ for every pair $c,d\in\Z$.
+\end{corollary}
+
+\begin{proof}
+We have $0<9^8P\le 9^8 A^m<b^{8m}$ eventually. Apply
+Proposition~\ref{prop:den} with $a'=a^m$ and $b'=b^m$.
+\end{proof}
+
+Corollary~\ref{cor:fixed} removes the restriction $A<b^8$, since
+$v_p(9^8P)=o(m)$ for any prime $p\mid b$. This observation and a single
+application of transfer suffice for Corollary~\ref{cor:three}.
+We give a proof using only Proposition~\ref{prop:den} and transfer
+for the three forms $Y_2,Y_1,1$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:three}]
+Take $w_1=3,w_2=9$. A congruence with cost at most $P^{1-\epsilon}$
+would give $\Delta_2=d\Delta_1+c$ by Theorem~\ref{th:transfer} with
+multipliers $(1,-d,-c)$. By Proposition~\ref{prop:den} this implies
+$b^{8m}\mid 9^8P$. In particular $N=9^8P/b^m$ is a positive integer in
+$PR$. Choose $\delta>0$ with $A^\delta<b$. Since $P\le A^m$, eventually
+$9^8 P^\delta\le b^m$, so $N\le P^{1-\delta}$. Apply the same theorem
+to the same forms with multipliers $(0,0,N)$ and saving $\delta$.
+It gives $N=0$, a contradiction. Both thresholds are independent of
+$c,d$.
+\end{proof}
+
+\section{Formal verification}\label{sec:lean}
+
+The \href{https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a}{Lean 4 library}
+proves the results below for the stated range of bases and weights.
+The proof uses the formalized Subspace Theorem
+of \href{https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc}{Ralf Stephan}.
+The repository pins Lean \code{4.35.0-rc3}, mathlib \code{5e0c4e5239cb}
+and \code{Subspace-Theorems} \code{e345643c2531}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Declaration in \code{FloorRigidity}\\
+\midrule
+Theorem~\ref{th:transfer} & \code{transfer}\\
+Converse, all $m,u$ & \code{power_equality_to_congruence}\\
+Corollary~\ref{cor:three} & \code{Base.three_stage}\\
+Lemma~\ref{lem:st} & \code{Adelic.changeOfBasis_finite}\\
+Theorem~\ref{th:scales} & \code{AlgebraicSeparation.chosen_scales}\\
+Corollary~\ref{cor:fixed}, general scales & \code{General.eventual_nonvanishing}\\
+ & \code{General.valuation_tendsto}\\
+Corollary~\ref{cor:fixed}, fixed powers & \code{Base.fixedNonvanishing}, \code{Mixed.log_growth}\\
+Theorem~\ref{th:gcd} & \code{General.gcd_tendsto}\\
+Lemma~\ref{lem:red} & \code{Base.exists_error_subtuple}\\
+Lemma~\ref{lem:ind} & \code{independentExclusion}\\
+Proposition~\ref{prop:den} & \code{denominator_obstruction}\\
+Corollary~\ref{cor:error} & \code{eventual_error_gap}, \code{eventual_error_gap_all}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal proof works with germs along an arbitrary ultrafilter tending
+to infinity. Choose one containing the indices of a generic subsequence.
+Every nonzero element of the sequence field is eventually nonzero there,
+so the sequence field embeds in the field of germs.
+The coefficient field in Theorem~\ref{th:scales} can be
+the full field of germs of sublinear logarithmic height.
+After splitting by weight, the formal proof uses binomial translation
+between the two lists and induction on the total floor degree. This
+keeps the linear algebra over $\Q$.
+
+For Lemma~\ref{lem:ind} the formal proof divides the evaluation vector
+by $P$ at the start. The congruence makes the quotients $S$-integral.
+In the second block it inserts a fixed factor $X^q$ and uses the
+specialization at $Y_0=0$ in the error coordinates at infinity.
+Choosing $q$ before the degree cutoff absorbs the cost of the fixed
+polynomials. This proof does not require an estimate for $R_S(P)$.
+
+In the namespace \code{FloorCertificate}, the statements of
+\code{transfer} and \code{three_stage} use only Lean and mathlib definitions.
+See \code{checks/Verify.lean} for the type and axiom checks.
+We give no effective threshold and make no claim about the irrationality
+of any individual prime-representing constant.
+
+\small
+\paragraph{Use of AI.}
+OpenAI Codex assisted with the arguments, manuscript and Lean proofs.
+Gemini suggested clarifications on the change of coordinates, the three
+stages and the degree bound in Corollary~\ref{cor:fixed}.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{B}
+Y.\ F.\ Bilu, \emph{The many faces of the Subspace Theorem},
+S\'eminaire Bourbaki, Exp.\ 967, Ast\'erisque \textbf{317} (2008),
+1--38. \href{https://arxiv.org/abs/0907.2098v1}{arXiv:0907.2098v1}.
+\bibitem{CZ}
+P.\ Corvaja and U.\ Zannier, \emph{On the rational approximations to
+the powers of an algebraic number. Solution of two problems of Mahler
+and Mend\`es France}, Acta Math.\ \textbf{193} (2004),
+175--191. \href{https://arxiv.org/abs/math/0403522v1}{arXiv:math/0403522v1}.
+\bibitem{GW}
+N.\ Grieve and J.\ T.-Y.\ Wang, \emph{Greatest common divisors with moving
+targets and consequences for linear recurrence sequences},
+\href{https://doi.org/10.1090/tran/8220}{Trans.\ Amer.\ Math.\ Soc.\
+\textbf{373} (2020), no.~11, 8095--8126}.
+\href{https://arxiv.org/abs/1902.09109v2}{arXiv:1902.09109v2}.
+\bibitem{KP}
+V.\ Kumar and G.\ Prasad, \emph{On the rational approximation to linear
+combinations of powers}, \href{https://doi.org/10.1515/forum-2024-0441}{Forum
+Math.\ \textbf{38} (2026), no.~4, 1027--1041}.
+\href{https://arxiv.org/abs/2512.11337v1}{arXiv:2512.11337v1}.
+\bibitem{Sa}
+K.\ Saito, \emph{Mills' constant is irrational},
+\href{https://doi.org/10.1112/mtk.70027}{Mathematika \textbf{71} (2025),
+no.~3, e70027}.
+\href{https://arxiv.org/abs/2404.19461v2}{arXiv:2404.19461v2}.
+\bibitem{St}
+R.\ Stephan, \emph{Superlinear complexity of the $(3/2)^n$ steering word},
+\href{https://arxiv.org/abs/2607.11648v4}{arXiv:2607.11648v4} (2026).
+\bibitem{Xi}
+Z.\ Xiao, \emph{Greatest common divisors for polynomials in almost units
+and applications to linear recurrence sequences},
+\href{https://doi.org/10.1007/s00209-024-03453-4}{Math.\ Z.\
+\textbf{306} (2024), article~61}.
+\href{https://arxiv.org/abs/2110.01751v3}{arXiv:2110.01751v3}.
+\end{thebibliography}
+\end{document}

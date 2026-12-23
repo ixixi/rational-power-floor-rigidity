@@ -1,5 +1,7 @@
 # Multiscale rigidity and congruence transfer for integer parts of rational powers
 
+[Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+
 Lean 4 companion to the preprint by YURI ODAGIRI. The main theorem `FloorRigidity.transfer` and the three-stage bound `FloorRigidity.Base.three_stage` in [FloorRigidity.lean](FloorRigidity.lean) have no unproved Diophantine hypotheses.
 
 Let $A=a/b$ with coprime integers $a>b>1$. Fix distinct positive integers $w_j$ with $w_0=1$. For a positive integer $m$ put
