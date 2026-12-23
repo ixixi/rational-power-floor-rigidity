@@ -43,7 +43,7 @@ For each fixed $\epsilon>0$ the threshold for $m$ works simultaneously for every
 
 ## Independent scales and common divisors
 
-[AlgebraicSeparation.lean](FloorRigidity/AlgebraicSeparation.lean) proves Theorem 2.2. For distinct positive limits of $n_i(m)/m$, `AlgebraicSeparation.chosen_scales` uses a specified rationally independent basis of rates, and `AlgebraicSeparation.exists_scales` constructs one. Algebraic independence holds for germs of the sequences over the field of coefficients of sublinear logarithmic height.
+[AlgebraicSeparation.lean](FloorRigidity/AlgebraicSeparation.lean) proves Theorem 2.2. Let $m_j(N)/N\to\rho_j$ with rationally independent positive limits, and $n_i(N)/N\to\lambda_i$ with distinct positive limits. The theorem `AlgebraicSeparation.ratios` gives joint algebraic independence of $A^{-m_j}$ and $\lfloor A^{n_i}\rfloor/A^{n_i}$ over the full field of rational germs of logarithmic height $o(N)$. The two sets of rates may be unrelated. The theorem `AlgebraicSeparation.arbitrary_scales` proves the result for unnormalized floors with the same freedom. Its proof chooses auxiliary rates spanning both lists and descends to the prescribed inverse powers. The intermediate substitution `AlgebraicSeparation.floors` applies when the rates of the floors are integer combinations of those of the inverse powers. The declarations `chosen_scales` and `exists_scales` handle a specified choice of basis and its construction.
 
 [CommonDivisors.lean](FloorRigidity/CommonDivisors.lean) proves Theorem 3.2 as `General.gcd_tendsto`. If $F_m,G_m$ are nonzero integer polynomials of uniformly bounded total degree, coprime over $\mathbb Q$ at every index, with coefficient heights $o(m)$, then for $T_i=\lfloor A^{n_i(m)}\rfloor$,
 
@@ -65,6 +65,6 @@ lake env lean checks/Boundary.lean
 lake env lean checks/Verify.lean
 ```
 
-The audit prints types, definitions of the hypotheses, and axiom lists for 70 declarations. Inspect `FloorCertificate.transfer` and `FloorCertificate.three_stage` in the [root module](FloorRigidity.lean) for statements written entirely in the vocabulary of Lean and mathlib. The expected axioms are `propext`, `Classical.choice` and `Quot.sound`. The boundary tests instantiate the general theorem at weights $(1,5,2)$.
+The audit prints types, definitions of the hypotheses, and axiom lists for 71 declarations. Inspect `FloorCertificate.transfer` and `FloorCertificate.three_stage` in the [root module](FloorRigidity.lean) for statements written entirely in the vocabulary of Lean and mathlib. The expected axioms are `propext`, `Classical.choice` and `Quot.sound`. The boundary tests instantiate the general theorem at weights $(1,5,2)$.
 
 The boundary tests include $X=13/2$. At this point $2\Delta_1+1=0$, yet $2Y_1+1=549$ is divisible by $6$ only after localization at $2$. The tests also check zero multipliers and compute floors for powers of $3/2$ by integer division.

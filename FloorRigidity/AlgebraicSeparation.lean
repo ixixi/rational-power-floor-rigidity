@@ -242,5 +242,86 @@ theorem chosen_scales {l : ℕ} (hF : F.toFilter ≤ atTop)
     rw [hw]
     exact hk i
 
+
+/-- The rounding error in a change of scale is of sublinear height
+also when the limits are taken along the chosen ultrafilter. -/
+private theorem low_correction {l : ℕ} {u : ℕ → ℕ} {b : Fin l → ℝ} {v : Fin l → ℤ}
+    (hF : F.toFilter ≤ atTop) (hb : ∀ j, 0 < b j)
+    (hu : Tendsto (fun m ↦ (u m : ℝ) / m) F.toFilter (𝓝 (∑ j, (v j : ℝ) * b j))) :
+    Coefficient.Low F (GcdFrame.correction A u b v) := by
+  have ht (j : Fin l) : Tendsto (fun N : ℕ ↦ (v j : ℝ) * (⌊b j * N⌋₊ / (N : ℝ)))
+      F.toFilter (𝓝 ((v j : ℝ) * b j)) :=
+    (((tendsto_nat_floor_mul_div_atTop (hb j).le).comp tendsto_natCast_atTop_atTop).mono_left hF).const_mul _
+  have he : Tendsto (fun m ↦ (exponentError u b v m : ℝ) / m) F.toFilter (𝓝 0) := by
+    simpa only [exponentError, Int.cast_sub, Int.cast_sum, Int.cast_mul, Int.cast_natCast,
+      sub_div, Finset.sum_div, mul_div_assoc, sub_self] using
+        hu.sub (tendsto_finsetSum Finset.univ (fun j _ ↦ ht j))
+  have he' := he.abs.mul_const (logHeight₁ ((A.a:ℚ) / A.b))
+  simp only [abs_zero, zero_mul] at he'
+  refine ⟨_, rfl, he'.congr fun N ↦ ?_⟩
+  rw [GcdFrame.correction, logHeight₁_zpow, abs_div, Nat.abs_cast, div_mul_eq_mul_div]
+  rw [← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast]
+
+private theorem smaller_adjoin {K L : Type*} [Field K] [Field L] [Algebra K L]
+    {ι : Type*} {x : ι → L} {B C : IntermediateField K L} (h : B ≤ C)
+    (hx : AlgebraicIndependent C x) : AlgebraicIndependent B x := by
+  let : Algebra B C := (IntermediateField.inclusion h).toAlgebra
+  let : IsScalarTower B C L := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+  exact hx.restrictScalars (IntermediateField.inclusion_injective h)
+
+/-- Theorem 2.2 for prescribed inverse powers and unnormalized floors.
+The two lists of limiting rates need no compatibility assumption. -/
+theorem arbitrary_scales [Nonempty σ] (hF : F.toFilter ≤ atTop)
+    (hn : ∀ i, Tendsto (fun m ↦ (n i m : ℝ) / m) F.toFilter (𝓝 (ρ i)))
+    (hρ : LinearIndependent ℚ ρ) (hp : ∀ j, 0 < ρ j)
+    (hk : ∀ i, Tendsto (fun m ↦ (k i m : ℝ) / m) F.toFilter (𝓝 (r i)))
+    (hki : Function.Injective r) (hr : ∀ i, 0 < r i) :
+    AlgebraicIndependent (Coefficient.field F hF)
+      (Sum.elim (columns F (GcdColumns.U A n))
+        (fun i ↦ ((fun m ↦ (A.P (k i m) : ℚ)) : Germ F.toFilter ℚ))) := by
+  let y := Sum.elim ρ r
+  obtain ⟨l, _, b, w, hi, hb, hw⟩ := GcdFrame.integral_basis (r := y)
+    (fun i ↦ by cases i with | inl i => exact hp i | inr i => exact hr i)
+  have hf (j) : Tendsto (fun m ↦ (GcdFrame.rounded b j m : ℝ) / m) F.toFilter (𝓝 (b j)) :=
+    ((tendsto_nat_floor_mul_div_atTop (hb j).le).comp tendsto_natCast_atTop_atTop).mono_left hF
+  have ha : (A.a : ℚ) / A.b ≠ 0 := by simpa [Base.X] using (A.X_pos 1).ne'
+  have ht := floors A hF hf hi hk hki hr (fun i ↦ w (.inr i))
+    (c := fun i ↦ GcdFrame.correction A (k i) b (w (.inr i)))
+    (fun i hz ↦ by
+      have h : ∀ᶠ m in F.toFilter, GcdFrame.correction A (k i) b (w (.inr i)) m = 0 :=
+        Germ.coe_eq.mp hz
+      obtain ⟨m, hm⟩ := h.exists
+      exact zpow_ne_zero _ ha hm)
+    (fun i ↦ low_correction A hF hb (by rw [hw]; exact hk i))
+    (fun i ↦ GcdFrame.germ_decomposition A F k b i _)
+  refine sum_iff.mpr ⟨(sum_iff.mp (ratios A hF hn hρ hk hki hr)).1,
+    smaller_adjoin ?_ (sum_iff.mp ht).2⟩
+  apply IntermediateField.adjoin_le_iff.mpr
+  rintro _ ⟨i,rfl⟩
+  let c := GcdFrame.correction A (n i) b (w (.inl i))
+  let U := columns F (GcdColumns.U A (GcdFrame.rounded b))
+  let B := IntermediateField.adjoin (Coefficient.field F hF) (Set.range U)
+  have hc : Coefficient.Low F c := low_correction A hF hb (by rw [hw]; exact hn i)
+  have hm (j) : U j ∈ B := IntermediateField.subset_adjoin _ _ (Set.mem_range_self j)
+  have he : columns F (GcdColumns.U A n) i =
+      ((c : Germ F.toFilter ℚ) * ∏ j, U j ^ (-w (.inl i) j))⁻¹ := by
+    have hprod : (∏ j, U j ^ (-w (.inl i) j)) =
+        Germ.coeRingHom F.toFilter (∏ j, GcdColumns.U A (GcdFrame.rounded b) j ^ (-w (.inl i) j)) := by
+      rw [map_prod]
+      exact prod_congr rfl fun j _ ↦ (Germ.coe_pow _ _).symm
+    rw [hprod]
+    apply Germ.coe_eq.mpr
+    refine Eventually.of_forall fun m ↦ ?_
+    change GcdColumns.U A n i m =
+      (c m * (∏ j, GcdColumns.U A (GcdFrame.rounded b) j ^ (-w (.inl i) j)) m)⁻¹
+    rw [prod_apply]
+    have h := scale_decomposition ha (n i) b (w (.inl i)) m
+    simp only [zpow_neg, zpow_natCast] at h
+    simp only [c, GcdFrame.correction, GcdColumns.U, GcdFrame.rounded, Base.X,
+      Pi.pow_apply, zpow_neg, ← h]
+  rw [he]
+  exact B.inv_mem (B.mul_mem (B.algebraMap_mem ⟨_,hc⟩)
+    (B.prod_mem fun j _ ↦ B.toSubfield.zpow_mem (hm j) _))
+
 end AlgebraicSeparation
 end FloorRigidity

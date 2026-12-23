@@ -126,6 +126,8 @@ set_option pp.funBinderTypes true
 #print axioms GcdFrame.exists_frame
 #check AlgebraicSeparation.ratios
 #print axioms AlgebraicSeparation.ratios
+#check AlgebraicSeparation.arbitrary_scales
+#print axioms AlgebraicSeparation.arbitrary_scales
 #check AlgebraicSeparation.floors
 #print axioms AlgebraicSeparation.floors
 #check AlgebraicSeparation.chosen_scales
