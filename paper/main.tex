@@ -51,6 +51,9 @@ germs of sublinear logarithmic height along any nonprincipal
 ultrafilter. The same holds when each floor is divided by its
 underlying power. We also obtain nonvanishing and gcd estimates
 for polynomials with such coefficients.
+\par\smallskip
+{\footnotesize\noindent\textit{2020 Mathematics Subject Classification.} 11J87, 11J85, 11A07.\par
+\noindent\textit{Keywords.} Rational powers, integer parts, congruences, algebraic independence.\par}
 \end{abstract}
 
 \section{The congruence and the exact identity}
@@ -66,7 +69,7 @@ when writing polynomials. For an integer vector $u$ let
 $\Ht(u)=\prod_i\max(1,|u_i|)$.
 
 \begin{theorem}[Transfer]\label{th:transfer}
-Fix $J,t\ge1$, $F_1,\ldots,F_t\in\Z[X,Y_0,\ldots,Y_J]$ and $\epsilon>0$.
+Fix integers $J,t\ge0$, $F_1,\ldots,F_t\in\Z[X,Y_0,\ldots,Y_J]$ and $\epsilon>0$.
 For every sufficiently large positive integer $m$ and every
 $u\in\Z^t$ with $\Ht(u)\le P^{1-\epsilon}$,
 \begin{equation}\label{eq:transfer}
@@ -242,15 +245,42 @@ and consider the two lists
 \[
        g_l U^\nu V^\alpha,\qquad g_l U^\nu (V-1)^\alpha .
 \]
-They span the same rational space of functions. Assign to either column
-the number $D=\nu\cdot\rho+\alpha\cdot\lambda$.
-At finite places the first list has logarithms bounded above by
-$ND\log|b/a|_v+o(N)$, since the $T_i$ are integral.
-At infinity the second has the same bound since $|V_i-1|\le B_i^{-1}$.
-Each $g_l$ has height $o(N)$ by the elementary height inequalities for
-a fixed rational function. Outside $S$ only the $g_l$ can require
-denominators. Thus any extracted basis gives coordinates satisfying
-Lemma~\ref{lem:st} with $g_N=1$.
+Binomial expansion in both directions shows that the two lists
+span the same rational space of functions.
+
+\smallskip
+\noindent\emph{The vector and the local forms.}
+Choose a basis $f_1,\ldots,f_n$ from the first list and set
+\[
+ z_N=(f_1(N),\ldots,f_n(N)),\qquad
+ D_N=\prod_l\operatorname{den}(g_l(N)).
+\]
+Here $\operatorname{den}$ is the positive reduced denominator.
+Each $g_l$ is a fixed rational function of $c$, so $h(g_l(N))=o(N)$
+and $\log D_N=o(N)$. The powers of $A$ are $S$-units and the $T_i$
+are integers. Hence $D_Nz_N$ is $S$-integral, and the coordinates of
+$z_N$ have height $O(N)$. Genericity makes every nonzero rational
+linear combination of them eventually nonzero.
+
+At each $v\in S$ we may choose any basis $f_{v,1},\ldots,f_{v,n}$
+from either list. Write $f_{v,j}=\sum_i c_{v,ji} f_i$ in the space
+of functions. The forms in Lemma~\ref{lem:st} are
+$L_{v,j}(Z)=\sum_i c_{v,ji} Z_i$. Their matrices are fixed and
+invertible over $\Q$. We take $g_N=1$ in that lemma.
+
+\smallskip
+\noindent\emph{The weights.}
+Give each column the weight $D=\nu\cdot\rho+\alpha\cdot\lambda$.
+At a finite place $p$, integrality of the $T_i$ gives
+\[
+ \begin{aligned}
+ \log|g_l U^\nu V^\alpha|_p
+ &\le \Bigl(\sum_j\nu_jm_j+\sum_i\alpha_i n_i\Bigr)\log|b/a|_p+o(N)\\
+ &=ND\log|b/a|_p+o(N).
+ \end{aligned}
+\]
+At infinity use the second list. Since $|V_i-1|\le B_i^{-1}$,
+we have $\log|g_l U^\nu(V-1)^\alpha|\le -ND\log A+o(N)$.
 
 Write $L,M$ for the minimum and maximum sums of $D$ over extracted
 bases of the first list, and $L',M'$ for the second. The subspaces
@@ -259,14 +289,20 @@ in both directions. Greedily scanning columns in increasing order attains
 the rank of every such subspace at the corresponding cutoff. This
 minimizes the sum, so $L=L'$. Use a minimizing basis at $p\mid a$, a
 maximizing one at $p\mid b$, and a maximizing shifted basis at infinity.
-All changes of basis are over $\Q$ and fixed. Dividing \eqref{eq:st} by
-$N$ gives
+Indeed, the sums of $\log|b/a|_p$ over $p\mid a$ and $p\mid b$
+are $\log a$ and $-\log b$, respectively. At any other finite place
+in $S$ the weight contributes zero. Dividing \eqref{eq:st} by $N$
+and passing to the limit gives
 \[
  0\le L\log a-M\log b-M'\log A
    =-(M-L)\log b-(M'-L')\log A\le0 .
 \]
-Consequently all bases of each list have the same weight sum. Express a
-column in an extracted basis. Each basis column used with nonzero
+Since $b>1$ and $A>1$, both differences must vanish. Thus
+all extracted bases of each list have the same weight sum.
+
+\smallskip
+\noindent\emph{Splitting relations by weight.}
+Express a column in an extracted basis. Each basis column used with nonzero
 coefficient can be exchanged for it, so they have the same weight.
 Every relation therefore splits into relations of single weights in
 either list.
@@ -669,6 +705,7 @@ for every $i$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{th:transfer}]
+The empty sum gives the assertion for $t=0$. Suppose $t\ge1$.
 If the forward implication fails for arbitrarily large $m$, choose a
 witness $u$ for each such index. Apply Lemma~\ref{lem:red} and multiply
 the congruence by $H(E)\in R$. With
@@ -730,7 +767,7 @@ uniformly in $c,d$.
 
 \section{Formal verification}\label{sec:lean}
 
-The \href{https://github.com/ixixi/rational-power-floor-rigidity/tree/b1e6d64f21e913460f4e5dc4981d34257226e968}{Lean 4 library}
+The \href{https://github.com/ixixi/rational-power-floor-rigidity/tree/5094f5cf82f4e9bf5b71f3067a2413ec69470205}{Lean 4 library at \code{5094f5c}}
 proves the results below for the stated range of bases and weights.
 The proof uses the formalized Subspace Theorem
 of \href{https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc}{Ralf Stephan}.
@@ -780,6 +817,8 @@ polynomials. This proof does not require an estimate for $R_S(P)$.
 
 In the namespace \code{FloorCertificate}, the statements of
 \code{transfer} and \code{three_stage} use only Lean and mathlib definitions.
+An independent statement of the transfer equivalence for Comparator
+is in \href{https://github.com/ixixi/rational-power-floor-rigidity/blob/main/TransferReview/Challenge.lean}{\code{TransferReview/Challenge.lean}}.
 See \code{checks/Verify.lean} for the type and axiom checks.
 We give no effective threshold and make no claim about the irrationality
 of any individual prime-representing constant.

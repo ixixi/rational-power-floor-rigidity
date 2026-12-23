@@ -1,0 +1,12 @@
+{
+  "challenge_module": "TransferReview.Challenge",
+  "solution_module": "FloorRigidity",
+  "theorem_names": [
+    "FloorCertificate.transfer"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -12,3 +12,7 @@ rev = "e345643c2531c6902c38d316c3490f5b55b182cc"
 
 [[lean_lib]]
 name = "FloorRigidity"
+
+[[lean_lib]]
+name = "TransferReview"
+roots = ["TransferReview.Challenge"]

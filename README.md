@@ -68,3 +68,14 @@ lake env lean checks/Verify.lean
 The audit prints types, definitions of the hypotheses, and axiom lists for 71 declarations. Inspect `FloorCertificate.transfer` and `FloorCertificate.three_stage` in the [root module](FloorRigidity.lean) for statements written entirely in the vocabulary of Lean and mathlib. The expected axioms are `propext`, `Classical.choice` and `Quot.sound`. The boundary tests instantiate the general theorem at weights $(1,5,2)$.
 
 The boundary tests include $X=13/2$. At this point $2\Delta_1+1=0$, yet $2Y_1+1=549$ is divisible by $6$ only after localization at $2$. The tests also check zero multipliers and compute floors for powers of $3/2$ by integer division.
+
+## Independent statement
+
+[TransferReview/Challenge.lean](TransferReview/Challenge.lean) states the transfer equivalence using only mathlib. The weights include $w_0=1$, and the congruence is expressed by clearing a power of $b$. This module contains one intentional proof placeholder. The [proof](FloorRigidity.lean) is independent of it. The [Comparator configuration](comparator.json) compares `FloorCertificate.transfer` and restricts the proof to the three axioms above.
+
+After the build, run the optional comparison on Linux with bubblewrap.
+
+```sh
+lake build TransferReview.Challenge FloorRigidity
+lake comparator
+```
