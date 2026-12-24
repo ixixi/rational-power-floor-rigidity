@@ -1,0 +1,67 @@
+version: v0.4
+project:
+  name: Multiscale rigidity and congruence transfer for integer parts of rational powers
+  description: For a nonintegral rational base above one a congruence involving powers and their floors
+    is eventually equivalent to exact vanishing after simultaneous translation. Integer multipliers
+    may vary subject to a product bound.
+  authors:
+  - Yuri Odagiri
+  responsible_maintainers:
+  - Yuri Odagiri
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A07
+  - 11J85
+  - 11J87
+sources:
+- title: Multiscale rigidity and congruence transfer for integer parts of rational powers
+  authors:
+  - YURI ODAGIRI
+  type: paper
+  id: https://doi.org/10.5281/zenodo.25584540
+  relationship: formalizes
+  location: Theorem 1.1, transfer equivalence
+  note: Preprint developed alongside the Lean proof. The paper describes the respective contributions
+    of the author and AI systems.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Lean 4.35.0-rc3 with mathlib and Lake.
+  notes: Yuri Odagiri directed the research. OpenAI Codex developed the Lean proofs and assisted with
+    the mathematics and the English manuscript. The author checked and understood part of the work.
+    See the paper for details of the research process and additional AI contributions.
+review:
+  status: agent-reviewed
+  notes: AI-assisted review of the manuscript and its correspondence with Lean. No independent human
+    review is asserted.
+alignment:
+  statements:
+  - source: Theorem 1.1, transfer equivalence
+    lean: FloorCertificate.transfer
+    module: FloorRigidity
+    status: proved
+status:
+  scope: The selected comparison covers the statements listed below. Deliberate placeholders are confined
+    to separate Challenge specifications.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: FloorCertificate.transfer
+    file: FloorRigidity.lean
+    comparator_config: comparator.json
+    sorry_count: 0
+    axioms: *id001
+related_formalizations:
+- id: https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc
+  relationship: builds-on
+  note: Uses the formalized Subspace Theorem.
